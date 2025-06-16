@@ -1,4 +1,5 @@
 ﻿using AdaptableDialogAnalyzer.DataStructures;
+using AdaptableDialogAnalyzer.Games.BanGDream;
 using AdaptableDialogAnalyzer.Unity;
 using DG.Tweening;
 using System.Collections;
@@ -18,6 +19,7 @@ namespace AdaptableDialogAnalyzer.View.BanGDream
         public Transform tfUIEffect;
         [Header("Adapter")]
         public ObjectMentionedCountMutiManagerLoader countManagerLoader;
+        public BanGDream_MasterLoader masterLoader;
         public int characterId = 0;
         [Header("Time")]
         public float playDelay = 2f;
@@ -28,11 +30,18 @@ namespace AdaptableDialogAnalyzer.View.BanGDream
         public float holdDuration = 15f; // 保持每组数据的显示时间
         public float refadeDelay = 2f; // 每个 item 的重新淡入延迟时间
 
+        ChapterTitleGetter chapterTitleGetter;
+
         /// <summary>
         /// Unity生命周期方法：启动时初始化组件并开始淡入流程。
         /// </summary>
         private void Start()
         {
+            if (masterLoader != null)
+            {
+                chapterTitleGetter = new ChapterTitleGetter(masterLoader.SuiteMasterGetResponse);
+            }
+
             Initialize(); // 初始化组件
             title.Initialize(); // 初始化标题
             FadeIn(); // 开始淡入动画
@@ -76,7 +85,7 @@ namespace AdaptableDialogAnalyzer.View.BanGDream
             // 初始化每个 item
             foreach (var item in items)
             {
-                item.Initialize(tfUIEffect);
+                item.Initialize(tfUIEffect, chapterTitleGetter);
             }
 
             // 加载提及计数结果

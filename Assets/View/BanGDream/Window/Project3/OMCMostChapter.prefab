@@ -3716,7 +3716,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3823639976810420387
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3760,6 +3760,7 @@ MonoBehaviour:
   srTriangle: {fileID: 3823639976250914461}
   tfUIEffect: {fileID: 3823639975366960372}
   countManagerLoader: {fileID: 3823639976810420385}
+  masterLoader: {fileID: 0}
   characterId: 25
   playDelay: 2
   itemFadeDelay: 3
