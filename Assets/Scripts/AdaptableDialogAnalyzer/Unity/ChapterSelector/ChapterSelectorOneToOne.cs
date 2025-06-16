@@ -34,7 +34,7 @@ namespace AdaptableDialogAnalyzer.Unity
                 Refresh();
             });
 
-            Initialize(mentionedCountManager);
+            base.Initialize(mentionedCountManager);
         }
 
         protected override List<CountMatrix> FilterCountMatrices(List<CountMatrix> countMatrices)

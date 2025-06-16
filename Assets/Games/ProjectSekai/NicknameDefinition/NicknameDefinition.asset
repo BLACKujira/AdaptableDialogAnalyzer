@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c85bc5398eff1654f8231e8a673f3651, type: 3}
+  m_Name: NicknameDefinition
+  m_EditorClassIdentifier: 
+  specificNicknameMappings:
+  - {fileID: 11400000, guid: 3716d3df106bf5447925f48122633f22, type: 2}
+  - {fileID: 11400000, guid: a36b0e36aa0cb5f468c70294ff6c38ad, type: 2}
+  - {fileID: 11400000, guid: 7055c3dbf93a2704db9c81d894b40a75, type: 2}
+  - {fileID: 11400000, guid: 33cc07b05e037054b8bbe3fe995fb6b9, type: 2}
+  - {fileID: 11400000, guid: 786705760edbb4545bb518a257889d5d, type: 2}
+  - {fileID: 11400000, guid: 0725c13cc63df4844913c0fcd4f3a2a5, type: 2}
+  - {fileID: 11400000, guid: e15efa7302195a0468dfb806a063bc67, type: 2}
+  - {fileID: 11400000, guid: 32eb774d979973e41b2794c31fa351bf, type: 2}
+  - {fileID: 11400000, guid: e6bc1537f1033704fae543ec0bd24360, type: 2}
+  - {fileID: 11400000, guid: 54eb8d4898201b649b44a65f02c47a67, type: 2}
+  - {fileID: 11400000, guid: 70a70b36bfb1aaf479e61d51bdd8f4d2, type: 2}
+  - {fileID: 11400000, guid: b1ff61b7fc20d6f43afe2c5b35a59a9d, type: 2}
+  - {fileID: 11400000, guid: 98e58786ceb58574887e3bd96d973aeb, type: 2}
+  - {fileID: 11400000, guid: b412635851ae10743bb23f207f783583, type: 2}
+  - {fileID: 11400000, guid: c77723bfd040948498c2b8dd6dc96287, type: 2}
+  - {fileID: 11400000, guid: 0b01378bd2fcae8409e7fa1072dc43a8, type: 2}
+  - {fileID: 11400000, guid: a4721db170c8202438bdf80b214ae15f, type: 2}
+  - {fileID: 11400000, guid: 7423bf472aa230d4f8bd33b0be37eabb, type: 2}
+  - {fileID: 11400000, guid: b37d72544cdc0ed4a89dfab45d78ad2d, type: 2}
+  - {fileID: 11400000, guid: 505efc74524958846b82412a8c237948, type: 2}
+  - {fileID: 11400000, guid: bdf198ef0e9bf224cad865c3466184ed, type: 2}
+  - {fileID: 11400000, guid: a9f54ebede63a754cb7bdfb8d9252e04, type: 2}
+  - {fileID: 11400000, guid: a62eefa330f5bf94f90b8e8a6f6dfd3b, type: 2}
+  - {fileID: 11400000, guid: 144b814a080ff9a4287c87811e204d03, type: 2}
+  - {fileID: 11400000, guid: b3139615036343640aa6546bf2612ce1, type: 2}
+  - {fileID: 11400000, guid: e6851c8db7c708941a8dbcf55a7c2f84, type: 2}
+  commonNicknameMapping: {fileID: 11400000, guid: 69fde70ad22ff5b42bd96c00cae827fd,
+    type: 2}
+  unidentifiedNicknameList:
+    mentionedPersonId: 0
+    nicknames: []

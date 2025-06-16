@@ -42,6 +42,88 @@ namespace AdaptableDialogAnalyzer.UIElements
             }
         }
 
+        /// <summary>
+        /// 添加一个新的 item 到网格末尾
+        /// </summary>
+        /// <param name="initialize">用于初始化该 item 的委托</param>
+        public void AddItem(GameObject itemPrefab, Action<GameObject, int> initialize)
+        {
+            int id = items.Count;
+
+            GameObject gobj = Instantiate(itemPrefab, scorllContent);
+
+            initialize(gobj, id);
+
+            gobj.GetComponent<RectTransform>().anchoredPosition = new Vector2(
+                topLeftMargin.x + distanceX * (id % numberPerLine),
+                -topLeftMargin.y - distanceY * (id / numberPerLine));
+
+            items.Add(gobj);
+
+            // 计算新高度
+            int newLineCount = (items.Count / numberPerLine) + ((items.Count % numberPerLine == 0) ? 0 : 1);
+            float newHeight = distanceY * newLineCount;
+
+            // 更新容器高度
+            if (scorllContent.sizeDelta.y < newHeight)
+            {
+                scorllContent.sizeDelta = new Vector2(scorllContent.sizeDelta.x, newHeight);
+            }
+        }
+
+        /// <summary>
+        /// 添加一个新的 item 到网格末尾
+        /// </summary>
+        /// <param name="initialize">用于初始化该 item 的委托</param>
+        public void AddItem(Action<GameObject, int> initialize)
+        {
+            AddItem(itemPrefab, initialize);
+        }
+
+        /// <summary>
+        /// 重新排列当前所有 items
+        /// </summary>
+        public void RearrangeItems()
+        {
+            for (int i = 0; i < items.Count; i++)
+            {
+                RectTransform rt = items[i].GetComponent<RectTransform>();
+                rt.anchoredPosition = new Vector2(
+                    topLeftMargin.x + distanceX * (i % numberPerLine),
+                    -topLeftMargin.y - distanceY * (i / numberPerLine));
+            }
+
+            // 更新容器高度
+            int newLineCount = (items.Count / numberPerLine) + ((items.Count % numberPerLine == 0) ? 0 : 1);
+            float newHeight = distanceY * newLineCount;
+
+            scorllContent.sizeDelta = new Vector2(scorllContent.sizeDelta.x, newHeight);
+        }
+
+        /// <summary>
+        /// 移除一个 item 并重新排列
+        /// </summary>
+        /// <param name="item">要移除的 GameObject</param>
+        public void RemoveItem(GameObject item)
+        {
+            if (items.Contains(item))
+            {
+                items.Remove(item);
+                Destroy(item);
+                RearrangeItems();
+            }
+            else
+            {
+                Debug.Log($"{item} 不存在列表中");
+            }
+        }
+
+
+        public void RemoveLastItem()
+        {
+            items.RemoveAt(items.Count - 1);
+        }
+
         public void ClearItems()
         {
             foreach (var gobj in items)

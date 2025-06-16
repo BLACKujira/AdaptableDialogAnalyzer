@@ -28,7 +28,7 @@ namespace AdaptableDialogAnalyzer.Unity
 
         protected void Initialize(CountManager countManager)
         {
-            this.countManager = CountManager;
+            this.countManager = countManager;
 
             chapters = countManager.GetCountMatrixByType();
 

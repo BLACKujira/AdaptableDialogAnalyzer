@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5fd36b4c34a1c04cb2389bc1e53cce5, type: 3}
+  m_Name: NicknameMapping_Common
+  m_EditorClassIdentifier: 
+  speakerId: -1
+  nicknameLists:
+  - mentionedPersonId: 1
+    nicknames:
+    - "\u661F\u4E43"
+    - "\u4E00\u6B4C"
+  - mentionedPersonId: 2
+    nicknames:
+    - "\u54B2\u5E0C"
+    - "\u5929\u99AC\u54B2\u5E0C"
+  - mentionedPersonId: 3
+    nicknames:
+    - "\u671B\u6708"
+    - "\u7A42\u6CE2"
+  - mentionedPersonId: 4
+    nicknames:
+    - "\u5FD7\u6B69"
+    - "\u3057\u3043\u3061\u3083\u3093"
+    - "\u65E5\u91CE\u68EE\u5FD7\u6B69"
+  - mentionedPersonId: 5
+    nicknames:
+    - "\u82B1\u91CC"
+    - "\u307F\u306E\u308A"
+  - mentionedPersonId: 6
+    nicknames:
+    - "\u6850\u8C37"
+    - "\u9065"
+  - mentionedPersonId: 7
+    nicknames:
+    - "\u6843\u4E95"
+    - "\u611B\u8389"
+  - mentionedPersonId: 8
+    nicknames:
+    - "\u96EB"
+    - "\u65E5\u91CE\u68EE\u96EB"
+  - mentionedPersonId: 9
+    nicknames:
+    - "\u5C0F\u8C46\u6CA2"
+    - "\u3053\u306F\u306D"
+  - mentionedPersonId: 10
+    nicknames:
+    - "\u767D\u77F3"
+    - "\u674F"
+  - mentionedPersonId: 11
+    nicknames:
+    - "\u5F70\u4EBA"
+    - "\u6771\u96F2\u304F\u3093"
+    - "\u6771\u96F2\u5F70\u4EBA"
+  - mentionedPersonId: 12
+    nicknames:
+    - "\u9752\u67F3"
+    - "\u51AC\u5F25"
+    - "\u3068\u3084\u304F\u3093"
+    - "\u30C8\u30E4\u30AF\u30F3"
+  - mentionedPersonId: 13
+    nicknames:
+    - "(?<!\u5BFF)\u53F8(?<!\u4F1A)"
+    - "\u5929\u99AC\u304F\u3093"
+    - "\u5929\u99AC\u53F8"
+  - mentionedPersonId: 14
+    nicknames:
+    - "\u9CF3"
+    - "\u3048\u3080"
+  - mentionedPersonId: 15
+    nicknames:
+    - "\u8349\u8599"
+    - "\u5BE7\u3005"
+    - "\u306D\u306D"
+  - mentionedPersonId: 16
+    nicknames:
+    - "\u795E\u4EE3"
+    - "(?<![\u66F8\u7A2E\u9EBA\u540C\u90E8])\u985E"
+  - mentionedPersonId: 17
+    nicknames:
+    - "\u5BB5\u5D0E"
+    - "(?<![\u5439\u4F34\u6F14\u9593])\u594F(?![\u3067\u8005])"
+  - mentionedPersonId: 18
+    nicknames:
+    - "\u671D\u6BD4\u5948"
+    - "\u307E\u3075\u3086"
+  - mentionedPersonId: 19
+    nicknames:
+    - "\u7D75\u540D"
+    - "\u6771\u96F2\u7D75\u540D"
+    - "\u3057\u306E\u306E\u306E\u3081\u3055\u3093"
+  - mentionedPersonId: 20
+    nicknames:
+    - "\u6681\u5C71"
+    - "\u745E\u5E0C"
+  - mentionedPersonId: 21
+    nicknames:
+    - "\u521D\u97F3"
+    - "\u30DF\u30AF"
+  - mentionedPersonId: 22
+    nicknames:
+    - "(?<![\u30A1-\u30FA])\u30EA\u30F3(?![\u30A1-\u30FA])"
+  - mentionedPersonId: 23
+    nicknames:
+    - "(?<![\u30A1-\u30FA])\u30EC\u30F3(?![\u30A1-\u30FA])"
+  - mentionedPersonId: 24
+    nicknames:
+    - "\u5DE1\u97F3"
+    - "\u30EB\u30AB"
+  - mentionedPersonId: 25
+    nicknames:
+    - MEIKO
+    - "\u30E1\u30A4\u30B3"
+    - "\u3081\u3061\u3083\u3093"
+  - mentionedPersonId: 26
+    nicknames:
+    - KAITO
+    - "\u30AB\u30A4\u30C8"
