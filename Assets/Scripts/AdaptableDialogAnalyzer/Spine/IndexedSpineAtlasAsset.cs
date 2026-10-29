@@ -1,4 +1,4 @@
-﻿#if USE_SPINE
+﻿//#if USE_SPINE
 using Spine.Unity;
 
 namespace AdaptableDialogAnalyzer.Spine
@@ -10,4 +10,4 @@ namespace AdaptableDialogAnalyzer.Spine
         public SpineAtlasAsset spineAtlasAsset;
     }
 }
-#endif
+//#endif

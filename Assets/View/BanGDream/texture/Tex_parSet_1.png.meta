@@ -51,7 +51,7 @@ TextureImporter:
       213: 8223072914858172438
     second: Tex_parSet_1_15
   externalObjects: {}
-  serializedVersion: 12
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -68,10 +68,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -110,6 +112,7 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
   cookieLightType: 0
   platformSettings:
   - serializedVersion: 3
@@ -122,6 +125,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
@@ -134,6 +138,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
@@ -485,9 +490,25 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-  spritePackingTag: 
+    nameFileIdTable:
+      Tex_parSet_1_0: 1215705608532783179
+      Tex_parSet_1_1: -1229058439133796788
+      Tex_parSet_1_10: 5719897232681512081
+      Tex_parSet_1_11: 7042129443015600326
+      Tex_parSet_1_12: -8634407980936944696
+      Tex_parSet_1_13: -8511161717212065986
+      Tex_parSet_1_14: -5159047379843777610
+      Tex_parSet_1_15: 8223072914858172438
+      Tex_parSet_1_2: 1786381966632462120
+      Tex_parSet_1_3: -6733966994417424116
+      Tex_parSet_1_4: -2154807729875076011
+      Tex_parSet_1_5: 3226436254216238138
+      Tex_parSet_1_6: 2417536005705303378
+      Tex_parSet_1_7: -7363467142206659362
+      Tex_parSet_1_8: 1838648349200194542
+      Tex_parSet_1_9: -4274679034731765607
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

@@ -93,7 +93,7 @@ TextureImporter:
       213: -7959561380721310789
     second: BandInfoAtlas_29
   externalObjects: {}
-  serializedVersion: 12
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -110,10 +110,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -152,6 +154,7 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
   cookieLightType: 0
   platformSettings:
   - serializedVersion: 3
@@ -164,6 +167,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
@@ -176,6 +180,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
@@ -821,9 +826,39 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-  spritePackingTag: 
+    nameFileIdTable:
+      BandInfoAtlas_0: -1043199874057143583
+      BandInfoAtlas_1: 9200126228997094750
+      BandInfoAtlas_10: -5694322123643401301
+      BandInfoAtlas_11: -1865611459157523601
+      BandInfoAtlas_12: 5561894005603966748
+      BandInfoAtlas_13: 3125400902882152576
+      BandInfoAtlas_14: -1113303969759838926
+      BandInfoAtlas_15: -2746991270717612864
+      BandInfoAtlas_16: 693015768654668008
+      BandInfoAtlas_17: -4916908938236116510
+      BandInfoAtlas_18: -2016147898251690854
+      BandInfoAtlas_19: 5193517880984373022
+      BandInfoAtlas_2: 4651598985361539026
+      BandInfoAtlas_20: -3228191359627985810
+      BandInfoAtlas_21: -6033638212446755032
+      BandInfoAtlas_22: -6611053781368891843
+      BandInfoAtlas_23: -2929048281861872673
+      BandInfoAtlas_24: -7713851593752082408
+      BandInfoAtlas_25: -7811472256101297737
+      BandInfoAtlas_26: 1135028715028321409
+      BandInfoAtlas_27: -3032738138419184804
+      BandInfoAtlas_28: -4963090733957992909
+      BandInfoAtlas_29: -7959561380721310789
+      BandInfoAtlas_3: 9050701173930362006
+      BandInfoAtlas_4: 7993125950508837704
+      BandInfoAtlas_5: 2278962343255482952
+      BandInfoAtlas_6: 3722738106706648423
+      BandInfoAtlas_7: -3647690637296621389
+      BandInfoAtlas_8: 7575011709509274099
+      BandInfoAtlas_9: -1789219994223424930
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

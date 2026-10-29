@@ -42,7 +42,7 @@ TextureImporter:
       213: 1371089382591770512
     second: Tex_parSet_3_12
   externalObjects: {}
-  serializedVersion: 12
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -59,10 +59,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -101,6 +103,7 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
   cookieLightType: 0
   platformSettings:
   - serializedVersion: 3
@@ -113,6 +116,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
@@ -125,6 +129,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
@@ -413,9 +418,22 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-  spritePackingTag: 
+    nameFileIdTable:
+      Tex_parSet_3_0: 3430450473193668571
+      Tex_parSet_3_1: 526755232713025834
+      Tex_parSet_3_10: -2618475599419646041
+      Tex_parSet_3_11: -2248377761824500701
+      Tex_parSet_3_12: 1371089382591770512
+      Tex_parSet_3_2: 687953803439292612
+      Tex_parSet_3_3: 4151259329225743072
+      Tex_parSet_3_4: 205317988951540329
+      Tex_parSet_3_5: -6740230999093516418
+      Tex_parSet_3_6: -4390607721384749200
+      Tex_parSet_3_7: -3631458792515706069
+      Tex_parSet_3_8: -254398143184950985
+      Tex_parSet_3_9: 4353638465776575542
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

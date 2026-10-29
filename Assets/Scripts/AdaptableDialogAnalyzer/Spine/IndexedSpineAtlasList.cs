@@ -1,4 +1,4 @@
-﻿#if USE_SPINE
+﻿//#if USE_SPINE
 using Spine.Unity;
 using System.Collections.Generic;
 using UnityEngine;
@@ -39,4 +39,4 @@ namespace AdaptableDialogAnalyzer.Spine
         }
     }
 }
-#endif
+//#endif
