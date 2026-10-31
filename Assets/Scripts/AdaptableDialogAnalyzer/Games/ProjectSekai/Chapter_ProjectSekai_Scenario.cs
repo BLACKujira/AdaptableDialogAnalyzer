@@ -16,6 +16,9 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
         ScenarioSceneData scenarioSceneData;
         public ScenarioSceneData ScenarioSceneData => scenarioSceneData;
 
+        ProjectSekai_MasterLoader masterLoader;
+        public ProjectSekai_MasterLoader MasterLoader => masterLoader;
+
         public override BasicTalkSnippet[] GetTalkSnippets()
         {
             List<BasicTalkSnippet> baseTalkDatas = new List<BasicTalkSnippet>();
@@ -29,7 +32,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
 
                 //根据参考索引（ReferenceIndex）获取对话数据（ScenarioSnippetTalk）。根据对话数据中的信息，创建一个基本对话片段对象（BasicTalkSnippet）
                 int refIdx = i;
-                int talkerId = ConstData.GetCharacterId_Scenario(scenarioSnippetTalk);
+                int talkerId = ConstData.GetCharacterId_Scenario(scenarioSnippetTalk, masterLoader);
                 string content = scenarioSnippetTalk.Body;
                 string name = scenarioSnippetTalk.WindowDisplayName;
 
@@ -44,12 +47,13 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
         /// </summary>
         /// <param name="rawChapter"></param>
         /// <returns></returns>
-        public static Chapter LoadText(string rawChapter)
+        public static Chapter LoadText(string rawChapter, ProjectSekai_MasterLoader masterLoader)
         {
             Chapter_ProjectSekai_Scenario chapter_Scenario = new Chapter_ProjectSekai_Scenario();
             ScenarioSceneData scenarioSceneData = JsonUtility.FromJson<ScenarioSceneData>(rawChapter);
 
             chapter_Scenario.scenarioSceneData = scenarioSceneData;
+            chapter_Scenario.masterLoader = masterLoader;
             return chapter_Scenario;
         }
     }

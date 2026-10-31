@@ -7,7 +7,6 @@ SpriteAtlas:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Clouds
-  serializedVersion: 2
   m_EditorData:
     serializedVersion: 2
     textureSettings:
@@ -29,6 +28,7 @@ SpriteAtlas:
       allowAlphaSplitting: 0
       enableRotation: 1
       enableTightPacking: 1
+      enableAlphaDilation: 0
     secondaryTextureSettings: {}
     variantMultiplier: 1
     packables:
@@ -50,6 +50,22 @@ SpriteAtlas:
     bindAsDefault: 1
     isAtlasV2: 0
     cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 904c46e0edf3a874fbfee43563f57e82: 21300000
+    - b3814de0ae595a54087839f1558d1edc: 21300000
+    - 314ee6d23d08a154da979ac7ae4ebef0: 21300000
+    - 57ea69a3cb6ee9740862499620fb8ab9: 21300000
+    - c77a5446bf2d1cc4ea688769072dfbe0: 21300000
+    - 70f014663e3a7ed43915df94acc38791: 21300000
+    - 7e9797a82d50f6247ae4d2a988869ab7: 21300000
+    - 809180f8e11fe9341ac1b841653e37c9: 21300000
+    - 4da70d99df7d50b4cb0f564b1936752d: 21300000
+    - 6d9aeebaf536df64580e185eebe61bc3: 21300000
+    - 6fee420c4a7b5634bab04fd91e569b9d: 21300000
+    - 3e6ee63cd41b615449273008749675fa: 21300000
+    - ad27c2dcc1384714da2797f42035ea6d: 21300000
+    - 01541a2e99935bf4fb5b1b14ee4ee412: 21300000
+    - d2db9b4f4daa5eb46bbef1585cc9928e: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: 904c46e0edf3a874fbfee43563f57e82, type: 3}
@@ -86,4 +102,3 @@ SpriteAtlas:
   m_RenderDataMap: {}
   m_Tag: Clouds
   m_IsVariant: 0
-  m_IsPlaceholder: 0

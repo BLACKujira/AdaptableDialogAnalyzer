@@ -102,7 +102,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
             List<Chapter> chapters = new List<Chapter>();
             foreach (string file in files)
             {
-                Chapter chapter = Chapter_ProjectSekai_Scenario.LoadText(File.ReadAllText(file));
+                Chapter chapter = Chapter_ProjectSekai_Scenario.LoadText(File.ReadAllText(file), masterLoader);
                 chapter.ChapterID = Path.GetFileNameWithoutExtension(file);
                 chapter.ChapterType = type;
                 chapters.Add(chapter);
@@ -115,7 +115,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
             List<Chapter> chapters = new List<Chapter>();
             foreach (string file in files)
             {
-                Chapter chapter = Chapter_ProjectSekai_Ceremony.LoadText(File.ReadAllText(file), masterLoader.MasterCharacter3Ds);
+                Chapter chapter = Chapter_ProjectSekai_Ceremony.LoadText(File.ReadAllText(file), masterLoader.Character3Ds);
                 chapter.ChapterID = Path.GetFileNameWithoutExtension(file);
                 chapter.ChapterType = type;
                 chapters.Add(chapter);

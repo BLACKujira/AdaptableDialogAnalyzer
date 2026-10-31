@@ -8,8 +8,11 @@ namespace AdaptableDialogAnalyzer.Unity
     /// </summary>
     public class SimpleChapterLoader_TextAsset_ProjectSekai_Scenario : SimpleChapterLoader
     {
+        public ProjectSekai_MasterLoader masterLoader;
+        [Header("Data")]
         public TextAsset textAsset;
 
-        public override Chapter GetChapter() => Chapter_ProjectSekai_Scenario.LoadText(textAsset.text);
+
+        public override Chapter GetChapter() => Chapter_ProjectSekai_Scenario.LoadText(textAsset.text, masterLoader);
     }
 }

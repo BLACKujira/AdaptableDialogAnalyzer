@@ -1,7 +1,8 @@
-﻿using System;
-using System.Collections;
+﻿using AdaptableDialogAnalyzer.Games.BanGDream;
+using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 
 namespace AdaptableDialogAnalyzer.Games.ProjectSekai
@@ -39,7 +40,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
         public static readonly int layerLive2D = 8;
         public static readonly int layerBackGround = 9;
         public static readonly string defaultSpineAnimation = "pose_default";
-        public static string saveDataPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Personal), "My Games","SekaiTools");
+        public static string saveDataPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Personal), "My Games", "SekaiTools");
 
         public class Characters
         {
@@ -136,7 +137,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
 
             public string Name { get => string.IsNullOrEmpty(myouji) ? namae : myouji + ' ' + namae; }
 
-            public CharacterInfo(int id, string myouji, string namae, Color imageColor, (int month, int day) birthday,Unit unit)
+            public CharacterInfo(int id, string myouji, string namae, Color imageColor, (int month, int day) birthday, Unit unit)
             {
                 this.id = id;
                 this.myouji = myouji;
@@ -189,7 +190,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
         {
             for (int i = 1; i < 27; i++)
             {
-                string value = i.ToString("00")+((Character)i).ToString();
+                string value = i.ToString("00") + ((Character)i).ToString();
                 if (name.StartsWith(value))
                 {
                     return i;
@@ -197,14 +198,14 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
             }
             return 0;
         }
-        public static int IsSpineModelOfCharacter(string name,bool mergeVirtualSinger = false)
+        public static int IsSpineModelOfCharacter(string name, bool mergeVirtualSinger = false)
         {
             for (int i = 1; i < 27; i++)
             {
                 string value = "sd_" + i.ToString("00") + ((Character)i).ToString();
                 if (name.StartsWith(value))
                 {
-                    if(mergeVirtualSinger)
+                    if (mergeVirtualSinger)
                         return i;
                     else
                     {
@@ -276,13 +277,13 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
             "kanade","mafuyu","ena","muzuki",
             "miku","rin","len","luka","meiko","kaito"
         };
-        public static readonly string[] unitStoryTypes = 
-        { 
+        public static readonly string[] unitStoryTypes =
+        {
             "leo","mmj","street","wonder","nightcode",
             "vs","vsleo","vsmmj","vsstreet","vswonder","vsnightcode"
         };
 
-        public static int GetUnitVirtualSinger(int virtualSingerID,Unit unit)
+        public static int GetUnitVirtualSinger(int virtualSingerID, Unit unit)
         {
             if (virtualSingerID >= 21 && virtualSingerID <= 26)
             {
@@ -347,7 +348,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
                 int startID = (id - 21) * 5 + 27;
                 for (int i = 0; i < 5; i++)
                 {
-                    vsIDs[i+1] = startID + i;
+                    vsIDs[i + 1] = startID + i;
                 }
                 return vsIDs;
             }
@@ -360,21 +361,41 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
         /// </summary>
         /// <param name="scenarioSnippetTalk"></param>
         /// <returns></returns>
-        public static int GetCharacterId_Scenario(ScenarioSnippetTalk scenarioSnippetTalk)
+        public static int GetCharacterId_Scenario(ScenarioSnippetTalk scenarioSnippetTalk, ProjectSekai_MasterLoader masterLoader)
         {
-            int characterId = 0;
-            if (scenarioSnippetTalk.TalkCharacters.Length <= 0
-                || scenarioSnippetTalk.TalkCharacters[0].Character2dId == 0
-                || scenarioSnippetTalk.TalkCharacters[0].Character2dId > 31
-                || scenarioSnippetTalk.TalkCharacters[0].Character2dId < 0)
-                characterId = NamaeToId(scenarioSnippetTalk.WindowDisplayName);
-            else if (scenarioSnippetTalk.TalkCharacters[0].Character2dId <= 20)
-                characterId = scenarioSnippetTalk.TalkCharacters[0].Character2dId;
-            else if (scenarioSnippetTalk.TalkCharacters[0].Character2dId <= 26)
-                characterId = 21;
+            if (scenarioSnippetTalk.TalkCharacters.Length <= 0) return 0;
+
+            int characterId = masterLoader.Character2Ds.FirstOrDefault(x => x.id == scenarioSnippetTalk.TalkCharacters[0].Character2dId)?.characterId ?? 0;
+            int result = characterId;
+
+            if (characterId == 0
+                || characterId > 31
+                || characterId < 0)
+                result = NamaeToId(scenarioSnippetTalk.WindowDisplayName);
+            else if (characterId <= 20)
+                result = characterId;
+            else if (characterId <= 26)
+                result = 21;
             else
-                characterId = scenarioSnippetTalk.TalkCharacters[0].Character2dId - 5;
-            return characterId;
+                result = characterId - 5;
+            return result;
+        }
+
+        public static int GetCharacterIdFromCharacter2dId(int character2dId, ProjectSekai_MasterLoader masterLoader)
+        {
+            int characterId = masterLoader.Character2Ds.FirstOrDefault(x => x.id == character2dId)?.characterId ?? 0;
+            int result = characterId;
+
+            if (characterId > 31
+                || characterId < 0)
+                result = 0;
+            else if (characterId <= 20)
+                result = characterId;
+            else if (characterId <= 26)
+                result = 21;
+            else
+                result = characterId - 5;
+            return result;
         }
 
         public static Unit InUnit(int id)
@@ -386,16 +407,16 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
             else if (id <= 16) return Unit.WonderlandsShowtime;
             else if (id <= 20) return Unit.NightCord;
             else if (id <= 26) return Unit.VirtualSinger;
-            else if(id<=56)
+            else if (id <= 56)
             {
-                switch ((id-27)%5)
+                switch ((id - 27) % 5)
                 {
-                    case 0:return Unit.Leoneed;
-                    case 1:return Unit.MOREMOREJUMP;
-                    case 2:return Unit.VividBADSQUAD;
-                    case 3:return Unit.WonderlandsShowtime;
-                    case 4:return Unit.NightCord;
-                    default:return Unit.none;
+                    case 0: return Unit.Leoneed;
+                    case 1: return Unit.MOREMOREJUMP;
+                    case 2: return Unit.VividBADSQUAD;
+                    case 3: return Unit.WonderlandsShowtime;
+                    case 4: return Unit.NightCord;
+                    default: return Unit.none;
                 }
             }
             return Unit.none;

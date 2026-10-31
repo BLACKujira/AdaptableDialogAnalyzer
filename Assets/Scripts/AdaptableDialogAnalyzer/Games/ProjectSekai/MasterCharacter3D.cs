@@ -4,12 +4,6 @@ using System;
 namespace AdaptableDialogAnalyzer.Games.ProjectSekai
 {
     [Serializable]
-    public class Character3ds
-    {
-        public MasterCharacter3D[] masterCharacter3Ds;
-    }
-
-    [Serializable]
     public class MasterCharacter3D
     {
         public int id;
