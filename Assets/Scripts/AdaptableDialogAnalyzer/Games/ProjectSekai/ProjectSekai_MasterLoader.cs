@@ -21,6 +21,21 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
         MasterCharacter2D[] character2Ds;
         public MasterCharacter2D[] Character2Ds => character2Ds ??= LoadMaster<MasterCharacter2D>("character2Ds");
 
+        MasterCard[] cards;
+        public MasterCard[] Cards => cards ??= LoadMaster<MasterCard>("cards");
+
+        MasterCardEpisode[] cardEpisodes;
+        public MasterCardEpisode[] CardEpisodes => cardEpisodes ??= LoadMaster<MasterCardEpisode>("cardEpisodes");
+
+        MasterCardSupply[] cardSupplies;
+        public MasterCardSupply[] CardSupplies => cardSupplies ??= LoadMaster<MasterCardSupply>("cardSupplies");
+
+        MasterEventCard[] eventCards;
+        public MasterEventCard[] EventCards => eventCards ??= LoadMaster<MasterEventCard>("eventCards");
+
+        MasterUnitStory[] unitStories;
+        public MasterUnitStory[] UnitStories => unitStories ??= LoadMaster<MasterUnitStory>("unitStories");
+
         /// <summary>
         /// 读取指定名称的数据表
         /// </summary>

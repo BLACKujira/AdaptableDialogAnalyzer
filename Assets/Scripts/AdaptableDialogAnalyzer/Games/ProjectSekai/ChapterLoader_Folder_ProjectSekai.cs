@@ -1,7 +1,9 @@
 using AdaptableDialogAnalyzer.Unity;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEngine;
 
 namespace AdaptableDialogAnalyzer.Games.ProjectSekai
@@ -105,6 +107,8 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
                 Chapter chapter = Chapter_ProjectSekai_Scenario.LoadText(File.ReadAllText(file), masterLoader);
                 chapter.ChapterID = Path.GetFileNameWithoutExtension(file);
                 chapter.ChapterType = type;
+                chapter.ChapterTitle = TryGetChapterName(chapter.ChapterID, chapter.ChapterType);
+                chapter.ChapterTime = TryGetChapterTime(chapter.ChapterID, chapter.ChapterType);
                 chapters.Add(chapter);
             }
             return chapters;
@@ -133,6 +137,121 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
             if (loadLiveTalk) chapters.AddRange(LoadChapter_Ceremony(GetLiveTalkFiles_Server(assetBundleFolder), "LIVE对话"));
             if (loadOtherStory) chapters.AddRange(LoadChapter_Scenario(GetOtherStoryFiles_Server(assetBundleFolder), "其他剧情"));
             return chapters.ToArray();
+        }
+
+        public string TryGetChapterName(string chapterID, string chapterType)
+        {
+            if (masterLoader == null) return chapterID;
+
+            switch (chapterType)
+            {
+                case "活动剧情":
+                    {
+                        EventStoryEpisode episode = FindEventStoryEpisode(chapterID);
+                        if (episode != null)
+                        {
+                            MasterEventStory eventStory = masterLoader.EventStories
+                                .FirstOrDefault(story => story.id == episode.eventStoryId);
+
+                            if (eventStory != null)
+                                return $"Event {eventStory.eventId} Episode {episode.episodeNo}";
+                        }
+
+                        // 数据表里找不到时，从 event_219_01 这种命名里硬拆
+                        Match match = Regex.Match(chapterID, @"^event_(\d+)_(\d+)$");
+                        if (match.Success)
+                            return $"Event {int.Parse(match.Groups[1].Value)} Episode {int.Parse(match.Groups[2].Value)}";
+
+                        return chapterID;
+                    }
+                case "乐队剧情":
+                    {
+                        foreach (MasterUnitStory unitStory in masterLoader.UnitStories)
+                        {
+                            foreach (MasterUnitStoryChapter unitStoryChapter in unitStory.chapters)
+                            {
+                                MasterUnitStoryEpisode episode = unitStoryChapter.episodes
+                                    .FirstOrDefault(candidate => candidate.scenarioId == chapterID);
+
+                                if (episode != null)
+                                    return $"Unit {unitStory.unit} Chapter {unitStoryChapter.chapterNo} Episode {episode.episodeNo}";
+                            }
+                        }
+
+                        return chapterID;
+                    }
+                case "卡片剧情":
+                    return TryGetCardStoryName(chapterID) ?? chapterID;
+                default:
+                    // 地图对话 / 其他剧情 / LIVE对话 不处理，保持原样
+                    return chapterID;
+            }
+        }
+
+        public long TryGetChapterTime(string chapterID, string chapterType)
+        {
+            if (masterLoader == null) return 0;
+
+            switch (chapterType)
+            {
+                case "活动剧情":
+                    {
+                        EventStoryEpisode episode = FindEventStoryEpisode(chapterID);
+                        if (episode == null) return 0;
+
+                        MasterEventStory eventStory = masterLoader.EventStories
+                            .FirstOrDefault(story => story.id == episode.eventStoryId);
+                        if (eventStory == null) return 0;
+
+                        MasterEvent masterEvent = masterLoader.Events
+                            .FirstOrDefault(candidate => candidate.id == eventStory.eventId);
+                        return masterEvent == null ? 0 : masterEvent.startAt;
+                    }
+                case "卡片剧情":
+                    {
+                        MasterCard card = FindCardByScenarioId(chapterID);
+                        return card == null ? 0 : card.releaseAt;
+                    }
+                default:
+                    // 乐队剧情没有发布时间，其他类型也不参与排序，统一当作最早
+                    return 0;
+            }
+        }
+
+        EventStoryEpisode FindEventStoryEpisode(string chapterID)
+        {
+            return masterLoader.EventStories
+                .SelectMany(story => story.eventStoryEpisodes)
+                .FirstOrDefault(episode => episode.scenarioId == chapterID);
+        }
+
+        MasterCard FindCardByScenarioId(string chapterID)
+        {
+            MasterCardEpisode episode = masterLoader.CardEpisodes
+                .FirstOrDefault(candidate => candidate.scenarioId == chapterID);
+            if (episode == null) return null;
+
+            return masterLoader.Cards.FirstOrDefault(card => card.id == episode.cardId);
+        }
+
+        string TryGetCardStoryName(string chapterID)
+        {
+            MasterCard card = FindCardByScenarioId(chapterID);
+            if (card == null) return null;
+
+            string baseName = $"Character {card.characterId} Card {card.id}";
+
+            MasterEventCard eventCard = masterLoader.EventCards
+                .FirstOrDefault(candidate => candidate.cardId == card.id);
+            if (eventCard != null)
+                return $"{baseName} Event {eventCard.eventId}";
+
+            MasterCardSupply supply = masterLoader.CardSupplies
+                .FirstOrDefault(candidate => candidate.id == card.cardSupplyId);
+            if (supply != null && supply.IsBirthday)
+                return $"{baseName} Birthday";
+
+            return baseName;
         }
     }
 }

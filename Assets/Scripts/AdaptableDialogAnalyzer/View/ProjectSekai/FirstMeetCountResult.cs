@@ -14,7 +14,6 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
     public class FirstMeetCountResultEntry
     {
         public int meetCharacterId;
-        public FirstMeetCountResultChapterInfo selectedEvidence;
         public FirstMeetCountResultChapterInfo firstMentioned;
         public FirstMeetCountResultChapterInfo firstAdjacent;
         public FirstMeetCountResultChapterInfo firstCoAppeared;
@@ -27,5 +26,19 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
         public string eventID;
         public string chapterID;
         public string chapterType;
+    }
+
+    [Serializable]
+    public class FirstMeetCountResultViewData
+    {
+        public int characterId;
+        public List<FirstMeetCountResultViewDataEntry> entries = new();
+    }
+
+    [Serializable]
+    public class FirstMeetCountResultViewDataEntry
+    {
+        public int meetCharacterId;
+        public FirstMeetCountResultChapterInfo selectedEvidence;
     }
 }
