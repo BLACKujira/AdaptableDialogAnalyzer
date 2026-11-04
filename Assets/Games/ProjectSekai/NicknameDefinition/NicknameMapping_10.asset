@@ -13,4 +13,10 @@ MonoBehaviour:
   m_Name: NicknameMapping_10
   m_EditorClassIdentifier: 
   speakerId: 10
-  nicknameLists: []
+  nicknameLists:
+  - mentionedPersonId: 4
+    nicknames:
+    - "\u65E5\u91CE\u68EE\u3055\u3093"
+  - mentionedPersonId: 13
+    nicknames:
+    - "\u5929\u99AC\u5148\u8F29"

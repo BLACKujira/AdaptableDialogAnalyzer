@@ -12,6 +12,8 @@ namespace AdaptableDialogAnalyzer.Unity
     /// </summary>
     public abstract class ChapterSelector : MonoBehaviour
     {
+        private const bool sortByTime = true;
+
         public Window window;
         [Header("Components")]
         public Text txtTip;
@@ -76,6 +78,11 @@ namespace AdaptableDialogAnalyzer.Unity
             elgChapters.ClearItems();
             List<CountMatrix> countMatrices = chapters[selectedType];
             countMatrices = FilterCountMatrices(countMatrices);
+            if (sortByTime)
+            {
+                countMatrices = countMatrices.OrderBy(cm => cm.Chapter.ChapterTime).ToList();
+            }
+
             elgChapters.Generate(countMatrices.Count, (gobj, id) =>
             {
                 ChapterSelector_ChapterItem chapterItem = gobj.GetComponent<ChapterSelector_ChapterItem>();

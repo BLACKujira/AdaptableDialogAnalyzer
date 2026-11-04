@@ -17,9 +17,11 @@ MonoBehaviour:
   - mentionedPersonId: 1
     nicknames:
     - "\u3044\u3063\u3061"
+    - "\u3044\u3063\u3061\u30FC"
   - mentionedPersonId: 2
     nicknames:
     - "\u30B5\u30C3\u30AD"
+    - "\u30B5\u30C3\u30AD\u30FC"
   - mentionedPersonId: 3
     nicknames:
     - "\u307B\u306A\u3063\u3061"
@@ -27,3 +29,6 @@ MonoBehaviour:
     nicknames:
     - "\u3057\u307B\u3074\u3087\u3093"
     - "\u3057\u307B\u3063\u3061"
+  - mentionedPersonId: 25
+    nicknames:
+    - "\u3081\u30FC\u3053\u59C9"
