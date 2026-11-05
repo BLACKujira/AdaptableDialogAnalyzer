@@ -33,6 +33,8 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
                 //根据参考索引（ReferenceIndex）获取对话数据（ScenarioSnippetTalk）。根据对话数据中的信息，创建一个基本对话片段对象（BasicTalkSnippet）
                 int refIdx = i;
                 int talkerId = ConstData.GetCharacterId_Scenario(scenarioSnippetTalk, masterLoader);
+                if (talkerId <= 0 || talkerId > 26) continue;
+
                 string content = scenarioSnippetTalk.Body;
                 string name = scenarioSnippetTalk.WindowDisplayName;
 

@@ -372,12 +372,10 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
                 || characterId > 31
                 || characterId < 0)
                 result = NamaeToId(scenarioSnippetTalk.WindowDisplayName);
-            else if (characterId <= 20)
-                result = characterId;
             else if (characterId <= 26)
-                result = 21;
+                result = characterId;
             else
-                result = characterId - 5;
+                result = 0;
             return result;
         }
 

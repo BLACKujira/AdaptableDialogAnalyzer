@@ -68,7 +68,7 @@ MonoBehaviour:
     - "\u30C8\u30E4\u30AF\u30F3"
   - mentionedPersonId: 13
     nicknames:
-    - "(?<!\u5BFF)\u53F8(?<!\u4F1A)"
+    - "(?<!\u5BFF)\u53F8(?<!\u4F1A\u4EE4)"
     - "\u5929\u99AC\u304F\u3093"
     - "\u5929\u99AC\u53F8"
   - mentionedPersonId: 14
@@ -87,7 +87,7 @@ MonoBehaviour:
   - mentionedPersonId: 17
     nicknames:
     - "\u5BB5\u5D0E"
-    - "(?<![\u5439\u4F34\u6F14\u9593])\u594F(?![\u3067\u8005])"
+    - "(?<![\u5439\u4F34\u6F14\u9593\u524D])\u594F(?![\u3067\u8005])"
   - mentionedPersonId: 18
     nicknames:
     - "\u671D\u6BD4\u5948"

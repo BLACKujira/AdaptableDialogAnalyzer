@@ -14,6 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speakerId: 14
   nicknameLists:
+  - mentionedPersonId: 7
+    nicknames:
+    - "\u611B\u8389\u3061\u3083\u3093\u30BB\u30F3\u30D1\u30A4"
   - mentionedPersonId: 8
     nicknames:
     - "\u65E5\u91CE\u68EE\u30BB\u30F3\u30D1\u30A4"
+  - mentionedPersonId: 18
+    nicknames:
+    - "\u671D\u6BD4\u5948\u30BB\u30F3\u30D1\u30A4"
