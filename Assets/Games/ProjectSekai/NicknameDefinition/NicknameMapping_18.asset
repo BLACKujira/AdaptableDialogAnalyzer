@@ -20,10 +20,7 @@ MonoBehaviour:
     - "\u65E5\u91CE\u68EE\u3055\u3093"
   - mentionedPersonId: 17
     nicknames:
-    - K
-  - mentionedPersonId: 19
-    nicknames:
-    - "\u3048\u306A\u306A\u3093"
+    - (?<![A-Za-z])K(?![A-Za-z])
   - mentionedPersonId: 20
     nicknames:
     - Amia

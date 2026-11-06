@@ -19,13 +19,10 @@ MonoBehaviour:
     - "\u5F1F\u304F\u3093"
   - mentionedPersonId: 17
     nicknames:
-    - K
+    - (?<![A-Za-z])K(?![A-Za-z])
   - mentionedPersonId: 18
     nicknames:
-    - "\u96EA"
-  - mentionedPersonId: 19
-    nicknames:
-    - "\u3048\u306A\u306A\u3093"
+    - "\u96EA(?![\u5E73\u5973\u666F\u5408])"
   - mentionedPersonId: 20
     nicknames:
     - Amia

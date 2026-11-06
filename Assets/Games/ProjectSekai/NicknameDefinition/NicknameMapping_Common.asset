@@ -38,7 +38,7 @@ MonoBehaviour:
   - mentionedPersonId: 6
     nicknames:
     - "\u6850\u8C37"
-    - "\u9065"
+    - "\u9065(?!\u304B\u306B)"
   - mentionedPersonId: 7
     nicknames:
     - "\u6843\u4E95"
@@ -68,7 +68,7 @@ MonoBehaviour:
     - "\u30C8\u30E4\u30AF\u30F3"
   - mentionedPersonId: 13
     nicknames:
-    - "(?<!\u5BFF)\u53F8(?<!\u4F1A\u4EE4)"
+    - "(?<!\u5BFF)\u53F8(?![\u4F1A\u4EE4\u66F8\u6CD5\u796D\u6559\u99AC])"
     - "\u5929\u99AC\u304F\u3093"
     - "\u5929\u99AC\u53F8"
   - mentionedPersonId: 14
@@ -79,15 +79,15 @@ MonoBehaviour:
     nicknames:
     - "\u8349\u8599"
     - "\u5BE7\u3005"
-    - "\u306D\u306D"
+    - "\u306D\u306D\u3061\u3083\u3093"
   - mentionedPersonId: 16
     nicknames:
     - "\u795E\u4EE3"
-    - "(?<![\u66F8\u7A2E\u9EBA\u540C\u90E8])\u985E"
+    - "(?<![\u66F8\u7A2E\u9EBA\u540C\u90E8\u4EBA\u5206\u8863\u98DF\u7C73\u8336\u9152\u85AC\u9B5A\u9CE5\u7363\u866B\u89AA\u4E73])\u985E(?![\u4F3C\u578B\u8A9E])"
   - mentionedPersonId: 17
     nicknames:
     - "\u5BB5\u5D0E"
-    - "(?<![\u5439\u4F34\u6F14\u9593\u524D])\u594F(?![\u3067\u8005])"
+    - "(?<![\u5439\u4F34\u6F14\u9593\u524D\u5354\u5408\u72EC\u91CD\u661F])\u594F(?![\u3067\u8005\u697D\u6CD5\u529F\u4E0A])"
   - mentionedPersonId: 18
     nicknames:
     - "\u671D\u6BD4\u5948"
@@ -97,6 +97,7 @@ MonoBehaviour:
     - "\u7D75\u540D"
     - "\u6771\u96F2\u7D75\u540D"
     - "\u3057\u306E\u306E\u306E\u3081\u3055\u3093"
+    - "\u3048\u306A\u306A\u3093"
   - mentionedPersonId: 20
     nicknames:
     - "\u6681\u5C71"
