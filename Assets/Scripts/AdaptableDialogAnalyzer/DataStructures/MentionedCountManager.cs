@@ -180,5 +180,13 @@ namespace AdaptableDialogAnalyzer.DataStructures
 
             return characterMentionStatsPairs;
         }
+
+        /// <summary>
+        /// 获取指定章节的统计矩阵
+        /// </summary>
+        public MentionedCountMatrix GetCountMatrix(string chapterId)
+        {
+            return mentionedCountMatrices.FirstOrDefault(matrix => matrix.Chapter.ChapterID.Equals(chapterId));
+        }
     }
 }

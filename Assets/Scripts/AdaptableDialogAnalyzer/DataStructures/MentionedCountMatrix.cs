@@ -308,5 +308,54 @@ namespace AdaptableDialogAnalyzer.DataStructures
         {
             return chapter;
         }
+
+        /// <summary>
+        /// 从之前的统计数据中粘贴多义昵称标记，返回是否有改变
+        /// 警告，如果新旧版本unidentifiedNicknameList不一致，且匹配发生在同一句中，同样也会变为已标记状态。虽然理论上这不会有问题，毕竟之前大概率已经一起标注了
+        /// </summary>
+        public bool PasteMarkedUnidentifiedMentions(MentionedCountMatrix source)
+        {
+            if(source.Chapter.ChapterID != chapter.ChapterID)
+            {
+                Debug.LogWarning($"章节ID不一致，无法粘贴多义昵称标记");
+                return false;
+            }
+
+            HashSet<int> markedIndexes = new();
+            foreach (var row in source.mentionedCountRows)
+            {
+                foreach (var grid in row.mentionedCountGrids)
+                {
+                    foreach (var refIdx in grid.matchedIndexes)
+                    {
+                        if(HasUnidentifiedMention(refIdx) && !HasMatchedDialogue(row.speakerId, grid.mentionedPersonId, refIdx))
+                        {
+                            AddMatchedDialogue(row.speakerId, grid.mentionedPersonId, refIdx);
+                            markedIndexes.Add(refIdx);
+                        }
+                    }
+                }
+            }
+
+            foreach (var refIdx in markedIndexes)
+            {
+                RemoveUnidentifiedMention(refIdx);
+            }
+
+            return markedIndexes.Count > 0;
+        }
+
+        /// <summary>
+        /// 某角色某被引用者某台词是否被匹配
+        /// </summary>
+        public bool HasMatchedDialogue(int speakerId, int mentionedPersonId, int refIdx)
+        {
+            MentionedCountGrid mentionedCountGrid = this[speakerId, mentionedPersonId];
+            if(mentionedCountGrid != null)
+            {
+                return mentionedCountGrid.HasSerif(refIdx);
+            }
+            return false;
+        }
     }
 }
