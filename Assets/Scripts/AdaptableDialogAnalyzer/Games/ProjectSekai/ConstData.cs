@@ -439,6 +439,11 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
             }
             return -1;
         }
+
+        public static bool IsInTheSameUnit(int characterAId, int characterBId)
+        {
+            return InUnit(characterAId) == InUnit(characterBId);
+        }
     }
 
     [Serializable]

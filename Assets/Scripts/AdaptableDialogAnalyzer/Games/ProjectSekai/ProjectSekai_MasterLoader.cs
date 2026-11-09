@@ -36,6 +36,9 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
         MasterUnitStory[] unitStories;
         public MasterUnitStory[] UnitStories => unitStories ??= LoadMaster<MasterUnitStory>("unitStories");
 
+        MasterEventDeckBonus[] eventDeckBonuses;
+        public MasterEventDeckBonus[] EventDeckBonuses => eventDeckBonuses ??= LoadMaster<MasterEventDeckBonus>("eventDeckBonuses");
+
         /// <summary>
         /// 读取指定名称的数据表
         /// </summary>

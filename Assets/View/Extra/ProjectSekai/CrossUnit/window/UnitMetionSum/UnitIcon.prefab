@@ -84,6 +84,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1708475041791152112}
+  - component: {fileID: 7610363681947560835}
   m_Layer: 0
   m_Name: UnitIcon
   m_TagString: Untagged
@@ -114,6 +115,22 @@ RectTransform:
   m_AnchoredPosition: {x: 58, y: 0}
   m_SizeDelta: {x: 250, y: 0}
   m_Pivot: {x: 0, y: 0.5}
+--- !u!114 &7610363681947560835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4741456739613135202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcd56f02ef165984787df25f823a3213, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  unitIconA: {fileID: 1654966128222106227}
+  unitIconB: {fileID: 724172876358521736}
+  countAToB: {fileID: 475169748263578427}
+  iconUnitList: {fileID: 11400000, guid: a9f82142de0475440b0aba72955a9e75, type: 2}
 --- !u!1 &6031689326550846661
 GameObject:
   m_ObjectHideFlags: 0

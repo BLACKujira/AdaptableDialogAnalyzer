@@ -218,7 +218,7 @@ GameObject:
   - component: {fileID: 4736842649531329410}
   - component: {fileID: 2899238742097276976}
   - component: {fileID: 5327861953027841200}
-  - component: {fileID: 1994094894977880648}
+  - component: {fileID: 2134698776659546418}
   - component: {fileID: 3231730116539027164}
   m_Layer: 0
   m_Name: RankItem
@@ -302,7 +302,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_ShowMaskGraphic: 1
---- !u!114 &1994094894977880648
+--- !u!114 &2134698776659546418
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -311,16 +311,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 5323458329028177218}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 653dff4ab98fd2c4198c4b04c21fb6b1, type: 3}
+  m_Script: {fileID: 11500000, guid: 1cf19e9b4f6b9344a87237031e8fe63b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  txtName: {fileID: 0}
+  iconPairAToB: {fileID: 4476683410567055136}
+  iconPairBToA: {fileID: 2525643499470330494}
   txtRank: {fileID: 7214129116438761651}
-  txtData: {fileID: 5995876714608325340}
-  imgIcon: {fileID: 0}
+  txtCount: {fileID: 5995876714608325340}
   individualColorElement: {fileID: 3231730116539027164}
-  overrideIcon: 0
-  iconSpriteList: {fileID: 11400000, guid: baf68093f47868540839e4bdebc2f086, type: 2}
+  unitColorList: {fileID: 11400000, guid: e000be3ae2e8d5d41bfc0806005378f8, type: 2}
   fontSize_digit1: 26
   fontSize_digit2: 20
 --- !u!114 &3231730116539027164
@@ -336,10 +335,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorGraphics:
-  - {fileID: 2899238742097276976}
+  - {fileID: 9077191735738240009}
   - {fileID: 7214129116438761651}
-  textColorGraphics:
-  - {fileID: 5995876714608325340}
+  textColorGraphics: []
   colorWhite: {r: 1, g: 1, b: 1, a: 1}
   colorBlack: {r: 0.26666668, g: 0.26666668, b: 0.4, a: 1}
   fadeTime: 0.25
@@ -626,6 +624,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e9ad044cfa54bb5469c8febb68d961c3, type: 3}
+--- !u!114 &2525643499470330494 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7610363681947560835, guid: e9ad044cfa54bb5469c8febb68d961c3,
+    type: 3}
+  m_PrefabInstance: {fileID: 5373236441221476861}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcd56f02ef165984787df25f823a3213, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &6711536540887399949 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1708475041791152112, guid: e9ad044cfa54bb5469c8febb68d961c3,
@@ -750,6 +760,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e9ad044cfa54bb5469c8febb68d961c3, type: 3}
+--- !u!114 &4476683410567055136 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7610363681947560835, guid: e9ad044cfa54bb5469c8febb68d961c3,
+    type: 3}
+  m_PrefabInstance: {fileID: 6322260739859901603}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcd56f02ef165984787df25f823a3213, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &4614103134974403411 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1708475041791152112, guid: e9ad044cfa54bb5469c8febb68d961c3,

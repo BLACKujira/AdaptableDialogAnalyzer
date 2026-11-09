@@ -6,7 +6,6 @@ using UnityEngine.UI;
 
 namespace AdaptableDialogAnalyzer.View.ProjectSekai
 {
-
     public class View_ProjectSekai_PixivCharacterPostCount_Rank_Item : MonoBehaviour
     {
         [Header("Components")]

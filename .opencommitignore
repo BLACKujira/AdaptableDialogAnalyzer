@@ -4,8 +4,5 @@
 **/*.shadergraph
 **/*.mat
 **/*.ogg
-**/MainScene.unity
-**/TitleScene.unity
-
-# 排除字体
-Assets/Design/Fonts/*.*
+**/*.png
+**/*.unity

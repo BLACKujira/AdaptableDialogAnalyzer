@@ -1,5 +1,4 @@
 using AdaptableDialogAnalyzer.DataStructures;
-using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
@@ -27,7 +26,7 @@ namespace AdaptableDialogAnalyzer.Unity
                     Character mentionedPerson = characters[j];
 
                     CharacterMentionStats characterMentionStats = mentionedCountManager[speaker.id, mentionedPerson.id];
-                    mergedMatrix[speaker.id, mentionedPerson.id].overrideCount = characterMentionStats.Total;
+                    mergedMatrix[speaker.id, mentionedPerson.id].overrideCount = characterMentionStats?.Total ?? 0;
                 }
             }
 
