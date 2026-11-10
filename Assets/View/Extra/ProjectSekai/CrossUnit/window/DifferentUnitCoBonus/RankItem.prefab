@@ -519,7 +519,7 @@ GameObject:
   - component: {fileID: 4905055907664278351}
   - component: {fileID: 8021284193891593919}
   - component: {fileID: 2092930462340420879}
-  - component: {fileID: 5677439898718615089}
+  - component: {fileID: 4764890241620591283}
   - component: {fileID: 3288696756865165712}
   m_Layer: 0
   m_Name: RankItem
@@ -604,7 +604,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_ShowMaskGraphic: 1
---- !u!114 &5677439898718615089
+--- !u!114 &4764890241620591283
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -613,16 +613,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 6952281509797930575}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 653dff4ab98fd2c4198c4b04c21fb6b1, type: 3}
+  m_Script: {fileID: 11500000, guid: 1da430cfe652ea040bf2816eea7e9ad3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  txtName: {fileID: 0}
+  txtLabel: {fileID: 5046889592109953985}
   txtRank: {fileID: 200661398051467634}
-  txtData: {fileID: 6187448935406031279}
-  imgIcon: {fileID: 8232835229120124192}
+  txtCount: {fileID: 6187448935406031279}
+  imgIconCharA: {fileID: 8232835229120124192}
+  imgIconCharB: {fileID: 5861799611974947194}
   individualColorElement: {fileID: 3288696756865165712}
-  overrideIcon: 0
-  iconSpriteList: {fileID: 11400000, guid: baf68093f47868540839e4bdebc2f086, type: 2}
+  iconSpriteList: {fileID: 11400000, guid: 7077201977393df4786440ff0eaddc5d, type: 2}
   fontSize_digit1: 26
   fontSize_digit2: 20
 --- !u!114 &3288696756865165712
@@ -638,10 +638,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorGraphics:
-  - {fileID: 8021284193891593919}
+  - {fileID: 503613996174709165}
   - {fileID: 200661398051467634}
-  textColorGraphics:
-  - {fileID: 6187448935406031279}
+  textColorGraphics: []
   colorWhite: {r: 1, g: 1, b: 1, a: 1}
   colorBlack: {r: 0.26666668, g: 0.26666668, b: 0.4, a: 1}
   fadeTime: 0.25

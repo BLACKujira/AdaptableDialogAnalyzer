@@ -1,4 +1,5 @@
 using AdaptableDialogAnalyzer.Unity;
+using AdaptableDialogAnalyzer.View.BanGDream;
 using UnityEngine;
 using UnityEngine.UI;
 

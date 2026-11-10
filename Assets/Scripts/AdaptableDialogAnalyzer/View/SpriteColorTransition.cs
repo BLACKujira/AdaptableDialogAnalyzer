@@ -1,6 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using DG.Tweening;
+using System.Collections.Generic;
 using UnityEngine;
-using DG.Tweening;
 
 namespace AdaptableDialogAnalyzer.View
 {
