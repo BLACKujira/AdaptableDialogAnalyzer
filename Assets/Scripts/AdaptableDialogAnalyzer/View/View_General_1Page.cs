@@ -34,10 +34,17 @@ namespace AdaptableDialogAnalyzer.View
         {
             StartCoroutine(CoPlay());
         }
-        
+
         public void StartPage()
         {
-            (page as IStartPage)?.StartPage();
+            if (page is IStartPage startPage)
+            {
+                startPage?.StartPage();
+            }
+            else
+            {
+                page.gameObject.SetActive(true);
+            }
         }
 
         IEnumerator CoPlay()

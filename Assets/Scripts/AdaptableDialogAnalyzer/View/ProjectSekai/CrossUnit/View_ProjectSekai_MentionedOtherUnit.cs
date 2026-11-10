@@ -7,14 +7,14 @@ using UnityEngine;
 
 namespace AdaptableDialogAnalyzer.View.ProjectSekai
 {
-    public class View_ProjectSekai_MentionedOtherUnit : MonoBehaviour
+    public class View_ProjectSekai_MentionedOtherUnit : MonoBehaviour, IInitializable
     {
         [Header("Components")]
         public List<View_ProjectSekai_MentionedOtherUnit_Item> items;
         [Header("Adapter")]
         public MentionedCountManagerLoader mentionedCountManagerLoader;
 
-        private void Start()
+        public void Initialize()
         {
             MentionedCountManager mentionedCountManager = mentionedCountManagerLoader.MentionedCountManager;
             var results = Enumerable.Range(1, 20)
