@@ -12,7 +12,6 @@ namespace AdaptableDialogAnalyzer.Unity
         [Header("Data")]
         public TextAsset textAsset;
 
-
         public override Chapter GetChapter() => Chapter_ProjectSekai_Scenario.LoadText(textAsset.text, masterLoader);
     }
 }

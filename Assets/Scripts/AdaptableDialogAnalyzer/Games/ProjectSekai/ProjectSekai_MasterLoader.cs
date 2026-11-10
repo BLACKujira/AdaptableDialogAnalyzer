@@ -39,6 +39,9 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
         MasterEventDeckBonus[] eventDeckBonuses;
         public MasterEventDeckBonus[] EventDeckBonuses => eventDeckBonuses ??= LoadMaster<MasterEventDeckBonus>("eventDeckBonuses");
 
+        MasterBondsHonorWord[] bondsHonorWords;
+        public MasterBondsHonorWord[] BondsHonorWords => bondsHonorWords ??= LoadMaster<MasterBondsHonorWord>("bondsHonorWords");
+
         /// <summary>
         /// 读取指定名称的数据表
         /// </summary>

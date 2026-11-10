@@ -1,5 +1,7 @@
 // Sekai.MasterEventStory
 using System;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 
 namespace AdaptableDialogAnalyzer.Games.ProjectSekai
 {

@@ -16,6 +16,7 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
         {
             for (int i = 0; i < icons.Count; i++)
             {
+                if(icons[i] == null) continue;
                 icons[i].color = new Color(1, 1, 1, validMask[i] ? alphaValid : alphaInvalid);
             }
         }
