@@ -16,8 +16,13 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
         {
             MasterEventDeckBonus[] eventDeckBonuses = masterLoader.EventDeckBonuses;
 
-            // 找出所有混合活动
+            var storyEventIds = masterLoader.EventStories
+                .Select(x => x.eventId)
+                .ToHashSet();
+
             var mixedEventIds = eventDeckBonuses
+                .Where(x => storyEventIds.Contains(x.eventId))
+                .Where(x => x.gameCharacterUnitId > 0)
                 .GroupBy(x => x.eventId)
                 .Where(g => g.Select(x => ConstData.InUnit(x.gameCharacterUnitId))
                     .Distinct()
@@ -40,12 +45,23 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
                 .OrderByDescending(x => x.count)
                 .ToList();
 
+            // 显示（竞赛排名，并列共享名次）
+            int rank = 0;
+            int previousCount = -1;
+
             for (int i = 0; i < items.Count && i < results.Count; i++)
             {
                 var result = results[i];
+
+                if (result.count != previousCount)
+                {
+                    rank = i + 1;
+                    previousCount = result.count;
+                }
+
                 items[i].SetData(
                     result.characterId,
-                    i + 1,
+                    rank,
                     "参加混合活动",
                     $"{result.count}次"
                 );

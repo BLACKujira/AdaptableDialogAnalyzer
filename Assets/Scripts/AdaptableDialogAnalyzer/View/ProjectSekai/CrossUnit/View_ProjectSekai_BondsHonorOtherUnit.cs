@@ -1,11 +1,12 @@
 using AdaptableDialogAnalyzer.Games.ProjectSekai;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 namespace AdaptableDialogAnalyzer.View.ProjectSekai
 {
-    public class View_ProjectSekai_BondsHonorOtherUnit : MonoBehaviour
+    public class View_ProjectSekai_BondsHonorOtherUnit : MonoBehaviour, IStartPage
     {
         private class CountResultEntry
         {
@@ -26,6 +27,10 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
 
         [Header("Components")]
         public List<View_ProjectSekai_InitRelationship_Item> items;
+        public RectTransform scrollContent; 
+        [Header("Settings")]
+        public float moveDelay = 3;
+        public float moveSpeed = 60;
         [Header("Adapter")]
         public ProjectSekai_MasterLoader masterLoader;
 
@@ -92,6 +97,24 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
                     $"9 + {count}人"
                 );
             }
+        }
+
+        IEnumerator EMove()
+        {
+            Debug.Log("开始移动");
+            yield return new WaitForSeconds(moveDelay);
+            while (true)
+            {
+                Vector2 anchoredPosition = scrollContent.anchoredPosition;
+                anchoredPosition.y = Mathf.MoveTowards(anchoredPosition.y, 0, Time.deltaTime * moveSpeed);
+                scrollContent.anchoredPosition = anchoredPosition;
+                yield return 1;
+            }
+        }
+
+        public void StartPage()
+        {
+            StartCoroutine(EMove());
         }
     }
 }

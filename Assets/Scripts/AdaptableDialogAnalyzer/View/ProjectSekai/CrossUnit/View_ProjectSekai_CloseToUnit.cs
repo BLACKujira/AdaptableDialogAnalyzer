@@ -84,7 +84,7 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
             while (true)
             {
                 Vector2 anchoredPosition = scrollContent.anchoredPosition;
-                anchoredPosition.y = Mathf.MoveTowards(anchoredPosition.y, 0, Time.fixedDeltaTime * moveSpeed);
+                anchoredPosition.y = Mathf.MoveTowards(anchoredPosition.y, 0, Time.deltaTime * moveSpeed);
                 scrollContent.anchoredPosition = anchoredPosition;
                 yield return 1;
             }

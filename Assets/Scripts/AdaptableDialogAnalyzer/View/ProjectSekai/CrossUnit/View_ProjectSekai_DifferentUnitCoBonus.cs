@@ -26,7 +26,12 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
             // 按活动统计不同团体角色的共同加成次数
             Dictionary<(int, int), int> countDictionary = new();
 
+            var storyEventIds = masterLoader.EventStories
+                .Select(x => x.eventId)
+                .ToHashSet();
+
             var eventGroups = eventDeckBonuses
+                .Where(x => storyEventIds.Contains(x.eventId))
                 .Where(x => x.gameCharacterUnitId >= 1 && x.gameCharacterUnitId <= 20)
                 .GroupBy(x => x.eventId);
 

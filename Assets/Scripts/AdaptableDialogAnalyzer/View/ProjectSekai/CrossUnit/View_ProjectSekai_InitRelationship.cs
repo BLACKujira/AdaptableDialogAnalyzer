@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -5,7 +6,7 @@ using UnityEngine;
 
 namespace AdaptableDialogAnalyzer.View.ProjectSekai
 {
-    public class View_ProjectSekai_InitRelationship : MonoBehaviour
+    public class View_ProjectSekai_InitRelationship : MonoBehaviour, IStartPage
     {
         private class CountResultEntry
         {
@@ -26,6 +27,10 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
 
         [Header("Components")]
         public List<View_ProjectSekai_InitRelationship_Item> items;
+        public RectTransform scrollContent;
+        [Header("Settings")]
+        public float moveDelay = 5;
+        public float moveSpeed = 35;
         [Header("Data")]
         public string dataFile;
 
@@ -71,6 +76,24 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
 
                 item.SetData(rank, result.characterId, result.relationshipList, $"初期认识\n{result.Count - 1}人");
             }
+        }
+
+        IEnumerator EMove()
+        {
+            Debug.Log("开始移动");
+            yield return new WaitForSeconds(moveDelay);
+            while (true)
+            {
+                Vector2 anchoredPosition = scrollContent.anchoredPosition;
+                anchoredPosition.y = Mathf.MoveTowards(anchoredPosition.y, 0, Time.deltaTime * moveSpeed);
+                scrollContent.anchoredPosition = anchoredPosition;
+                yield return 1;
+            }
+        }
+
+        public void StartPage()
+        {
+            StartCoroutine(EMove());
         }
     }
 }
