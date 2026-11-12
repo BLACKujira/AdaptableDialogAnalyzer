@@ -1,4 +1,5 @@
 using AdaptableDialogAnalyzer.Games.ProjectSekai;
+using AdaptableDialogAnalyzer.Unity;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,7 +28,7 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
 
         [Header("Components")]
         public List<View_ProjectSekai_InitRelationship_Item> items;
-        public RectTransform scrollContent; 
+        public RectTransform scrollContent;
         [Header("Settings")]
         public float moveDelay = 3;
         public float moveSpeed = 60;
@@ -90,12 +91,19 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
                     previousCount = count;
                 }
 
-                items[i].SetData(
-                    rank,
-                    result.characterId,
-                    result.relationshipList,
-                    $"9 + {count}»À"
-                );
+                string label = "";
+                switch(GlobalConfig.Language)
+                {
+                    case Language.zhs:
+                    case Language.jp:
+                        label = $"9 + {count}»À";
+                        break;
+                    case Language.en:
+                        label = $"9 + {count}";
+                        break;
+                }
+
+                items[i].SetData(rank, result.characterId, result.relationshipList, label);
             }
         }
 

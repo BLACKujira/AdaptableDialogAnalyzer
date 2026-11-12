@@ -25,8 +25,22 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
         {
             Character character = GlobalConfig.CharacterDefinition[characterId];
 
+            string countText = "";
+            switch (GlobalConfig.Language)
+            {
+                case Language.zhs:
+                    countText = $"合计\n{(countCToU + countUToC)}次";
+                    break;
+                case Language.jp:
+                    countText = $"合計\n{(countCToU + countUToC)}回";
+                    break;
+                case Language.en:
+                    countText = $"Total\n{(countCToU + countUToC)}";
+                    break;
+            }
+
             txtRank.text = rank.ToString();
-            txtCount.text = $"合计\n{(countCToU + countUToC).ToString()}次";
+            txtCount.text = countText;
             foreach (Image image in imgCharIcon)
             {
                 image.sprite = charSpriteList.sprites[characterId];

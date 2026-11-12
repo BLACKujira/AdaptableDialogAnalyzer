@@ -20,10 +20,21 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
 
         public void SetData(int rank, int unitAId, int unitBId, string label, int countAToB, int countBToA)
         {
+            string countText = label + "\n" + (countAToB + countBToA).ToString();
+            switch (GlobalConfig.Language)
+            {
+                case Language.zhs:
+                    countText += "´Î";
+                    break;
+                case Language.jp:
+                    countText += "»Ø";
+                    break;
+            }
+
             iconPairAToB.SetData(unitAId, unitBId, countAToB);
             iconPairBToA.SetData(unitBId, unitAId, countBToA);
             txtRank.text = rank.ToString();
-            txtCount.text = label + "\n" + (countAToB + countBToA).ToString() + "´Î";
+            txtCount.text = countText;
             individualColorElement.SetIndividualColor(unitColorList.colors[unitAId]);
 
             if (rank >= 10)

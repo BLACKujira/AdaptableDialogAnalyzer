@@ -68,14 +68,21 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
             {
                 var result = results[i];
 
-                items[i].SetData(
-                    i + 1,
-                    result.unitAId,
-                    result.unitBId,
-                    "合计",
-                    result.countAToB,
-                    result.countBToA
-                );
+                string label = "";
+                switch (GlobalConfig.Language)
+                {
+                    case Language.zhs:
+                        label = "合计";
+                        break;
+                    case Language.jp:
+                        label = "合計";
+                        break;
+                    case Language.en:
+                        label = "Total";
+                        break;
+                }
+
+                items[i].SetData(i + 1, result.unitAId, result.unitBId, label, result.countAToB, result.countBToA);
             }
         }
     }

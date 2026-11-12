@@ -1,4 +1,5 @@
 using AdaptableDialogAnalyzer.Games.ProjectSekai;
+using AdaptableDialogAnalyzer.Unity;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -9,6 +10,8 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
     {
         [Header("Components")]
         public List<View_ProjectSekai_MentionedOtherUnit_Item> items;
+        [Header("Settings")]
+        public StringList romajiName;
         [Header("Adapter")]
         public ProjectSekai_MasterLoader masterLoader;
 
@@ -59,12 +62,32 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
                     previousCount = result.count;
                 }
 
-                items[i].SetData(
-                    result.characterId,
-                    rank,
-                    "参加混合活动",
-                    $"{result.count}次"
-                );
+                string label = "";
+                switch (GlobalConfig.Language)
+                {
+                    case Language.zhs:
+                        label = "参加混合活动";
+                        break;
+                    case Language.jp:
+                        label += "混イベボーナス";
+                        break;
+                    case Language.en:
+                        label += romajiName[result.characterId].Split(' ')[1];
+                        break;
+                }
+
+                string count = result.count.ToString();
+                switch (GlobalConfig.Language)
+                {
+                    case Language.zhs:
+                        count += "次";
+                        break;
+                    case Language.jp:
+                        count += "回";
+                        break;
+                }
+
+                items[i].SetData(result.characterId, rank, label, count);
             }
         }
     }

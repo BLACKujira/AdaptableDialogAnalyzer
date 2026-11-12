@@ -1,3 +1,4 @@
+using AdaptableDialogAnalyzer.Unity;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -74,7 +75,21 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
                     previousCount = result.Count;
                 }
 
-                item.SetData(rank, result.characterId, result.relationshipList, $"初期认识\n{result.Count - 1}人");
+                string label = "";
+                switch (GlobalConfig.Language)
+                {
+                    case Language.zhs:
+                        label = $"初期认识\n{result.Count - 1}人";
+                        break;
+                    case Language.jp:
+                        label = $"知り合い\n{result.Count - 1}人";
+                        break;
+                    case Language.en:
+                        label = (result.Count - 1).ToString();
+                        break;
+                }
+
+                item.SetData(rank, result.characterId, result.relationshipList, label);
             }
         }
 

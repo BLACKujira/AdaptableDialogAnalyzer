@@ -1,4 +1,5 @@
 using AdaptableDialogAnalyzer.Games.ProjectSekai;
+using AdaptableDialogAnalyzer.Unity;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -87,13 +88,29 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
             {
                 var result = results[i];
 
-                items[i].SetData(
-                    result.characterAId,
-                    result.characterBId,
-                    i + 1,
-                    "共同加成次数",
-                    result.count.ToString()
-                );
+                string label = "";
+                switch (GlobalConfig.Language)
+                {
+                    case Language.zhs:
+                        label = " 共同加成次数";
+                        break;
+                    case Language.jp:
+                        label += "ボーナス";
+                        break;
+                }
+
+                string count = result.count.ToString();
+                switch (GlobalConfig.Language)
+                {
+                    case Language.zhs:
+                        count += "次";
+                        break;
+                    case Language.jp:
+                        count += "回";
+                        break;
+                }
+
+                items[i].SetData(result.characterAId, result.characterBId, i + 1, label, count);
             }
         }
     }

@@ -11,6 +11,8 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
     {
         [Header("Components")]
         public List<View_ProjectSekai_MentionedOtherUnit_Item> items;
+        [Header("Settings")]
+        public StringList romajiName;
         [Header("Adapter")]
         public MentionedCountManagerLoader mentionedCountManagerLoader;
 
@@ -32,8 +34,32 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
             {
                 var item = items[i];
                 var resultEntry = results[i];
-                string label = "提及团外成员";
-                string count = $"{resultEntry.count}次";
+
+                string label = "";
+                switch(GlobalConfig.Language)
+                {
+                    case Language.zhs:
+                        label = "提及团外成员";
+                        break;
+                    case Language.jp:
+                        label += GlobalConfig.CharacterDefinition[resultEntry.speakerId].name.Split(' ')[1] + "から";
+                        break;
+                    case Language.en:
+                        label += romajiName[resultEntry.speakerId].Split(' ')[1];
+                        break;
+                }
+
+                string count = resultEntry.count.ToString();
+                switch (GlobalConfig.Language)
+                {
+                    case Language.zhs:
+                        count += "次";
+                        break;
+                    case Language.jp:
+                        count += "回";
+                        break;
+                }
+
                 item.SetData(resultEntry.speakerId, i + 1, label, count);
             }
         }
