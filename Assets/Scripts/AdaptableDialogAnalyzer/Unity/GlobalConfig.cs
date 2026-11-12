@@ -6,9 +6,12 @@ namespace AdaptableDialogAnalyzer.Unity
     {
         public CharacterDefinition characterDefinition;
         public NicknameDefinition nicknameDefinition;
+        public Language language;
 
         public static CharacterDefinition CharacterDefinition => Instance.characterDefinition;
         public static NicknameDefinition NicknameDefinition => Instance.nicknameDefinition;
+        // 语言切换是后期加上去的，大部分窗口和视图并不会做出改变，仅用于本地化新的View
+        public static Language Language => Instance.language;
 
         private static GlobalConfig instance;
         public static GlobalConfig Instance
