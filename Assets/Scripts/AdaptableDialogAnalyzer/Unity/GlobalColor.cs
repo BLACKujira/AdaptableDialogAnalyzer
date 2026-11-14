@@ -1,5 +1,7 @@
-﻿using System;
+﻿using AdaptableDialogAnalyzer.YAML;
+using System;
 using UnityEngine;
+using MonoBehaviour = UnityEngine.MonoBehaviour;
 
 namespace AdaptableDialogAnalyzer.Unity
 {
