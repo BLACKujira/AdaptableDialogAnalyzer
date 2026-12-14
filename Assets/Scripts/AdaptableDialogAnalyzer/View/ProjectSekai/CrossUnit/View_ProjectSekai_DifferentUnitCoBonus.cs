@@ -97,6 +97,9 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
                     case Language.jp:
                         label += "¥Ü©`¥Ê¥¹";
                         break;
+                    case Language.en:
+                        label += "Bonus Pair";
+                        break;
                 }
 
                 string count = result.count.ToString();

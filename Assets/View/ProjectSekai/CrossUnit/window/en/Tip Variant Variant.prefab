@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &7918502556785447613
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1942871131661205481, guid: c3fe951eee6bb6245ac85fabe67bb165,
+        type: 3}
+      propertyPath: m_Text
+      value: "> Data Scope\uFF1A\r\n\t\t- Period: Service launch \u2013 October 2026\n\t\t-
+        Data: Story texts and database entries\n\t\t- Stories: Main, Card, Event,
+        and Area Conversations\n\t\t- Excluded: Test and Memory Events\n> Mention
+        Counting\uFF1A\r\n\t\t- Includes names, nicknames, and titles referring to
+        specific characters.\n\t\t- Primarily uses automated text matching, with
+        manual and AI-assisted verification\n\t\t- Omissions and false matches may
+        occur. Results are for reference only."
+      objectReference: {fileID: 0}
+    - target: {fileID: 2296449450138997473, guid: c3fe951eee6bb6245ac85fabe67bb165,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2296449450138997473, guid: c3fe951eee6bb6245ac85fabe67bb165,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2296449450138997473, guid: c3fe951eee6bb6245ac85fabe67bb165,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2296449450138997473, guid: c3fe951eee6bb6245ac85fabe67bb165,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2296449450138997473, guid: c3fe951eee6bb6245ac85fabe67bb165,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2296449450138997473, guid: c3fe951eee6bb6245ac85fabe67bb165,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2296449450138997473, guid: c3fe951eee6bb6245ac85fabe67bb165,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2296449450138997473, guid: c3fe951eee6bb6245ac85fabe67bb165,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2296449450138997473, guid: c3fe951eee6bb6245ac85fabe67bb165,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2296449450138997473, guid: c3fe951eee6bb6245ac85fabe67bb165,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8333571853184390947, guid: c3fe951eee6bb6245ac85fabe67bb165,
+        type: 3}
+      propertyPath: m_Name
+      value: Tip Variant Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 8333571853184390947, guid: c3fe951eee6bb6245ac85fabe67bb165,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c3fe951eee6bb6245ac85fabe67bb165, type: 3}
