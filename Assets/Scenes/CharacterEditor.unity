@@ -538,7 +538,7 @@ PrefabInstance:
     - target: {fileID: 1303975082443201344, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: saveFolder
-      value: D:\Extract\145\Mentioned
+      value: D:\Extract\146\Mentioned_Cache
       objectReference: {fileID: 0}
     - target: {fileID: 1303975082443201344, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
@@ -682,6 +682,7 @@ MonoBehaviour:
   loadMapTalk: 1
   loadLiveTalk: 0
   loadOtherStory: 1
+  loadMySekaiTalk: 1
 --- !u!4 &1113607061
 Transform:
   m_ObjectHideFlags: 0
@@ -819,7 +820,7 @@ PrefabInstance:
     - target: {fileID: 3161121589518894609, guid: 28d06e0e9a1bbdf49a62619c622b7fe3,
         type: 3}
       propertyPath: saveFolder
-      value: D:\Extract\145\Mentioned_2
+      value: D:\Extract\146\Mentioned_Cache
       objectReference: {fileID: 0}
     - target: {fileID: 3161121589518894609, guid: 28d06e0e9a1bbdf49a62619c622b7fe3,
         type: 3}
@@ -1004,12 +1005,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   assetBundleFolder: E:\SekaiTools\assets
   masterLoader: {fileID: 1784925583}
-  loadUnitStory: 1
-  loadEventStory: 1
-  loadCardStory: 1
-  loadMapTalk: 1
+  loadUnitStory: 0
+  loadEventStory: 0
+  loadCardStory: 0
+  loadMapTalk: 0
   loadLiveTalk: 0
-  loadOtherStory: 1
+  loadOtherStory: 0
+  loadMySekaiTalk: 1
 --- !u!114 &1784925583
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1056,12 +1058,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   assetBundleFolder: E:\SekaiTools\assets
   masterLoader: {fileID: 1303975083141199270}
-  loadUnitStory: 1
-  loadEventStory: 1
-  loadCardStory: 1
-  loadMapTalk: 1
+  loadUnitStory: 0
+  loadEventStory: 0
+  loadCardStory: 0
+  loadMapTalk: 0
   loadLiveTalk: 0
-  loadOtherStory: 1
+  loadOtherStory: 0
+  loadMySekaiTalk: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

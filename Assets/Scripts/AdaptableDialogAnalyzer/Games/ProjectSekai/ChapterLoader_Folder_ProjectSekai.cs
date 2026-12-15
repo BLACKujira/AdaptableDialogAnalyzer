@@ -19,13 +19,20 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
         public bool loadMapTalk = true;
         public bool loadLiveTalk = true;
         public bool loadOtherStory = true;
+        public bool loadMySekaiTalk = true;
 
-        #region »ñÈ¡¾çÇéÎÄ¼ş
-        // ÊÇ·ñÊÇ.json£¨´ÓSVÉÏÏÂÔØ»òÊ¹ÓÃASÌáÈ¡£©»ò.asset£¨´ÓSVÉÏÏÂÔØ£©ÎÄ¼ş
+        #region è·å–å‰§æƒ…æ–‡ä»¶
+        // æ˜¯å¦æ˜¯.jsonï¼ˆä»SVä¸Šä¸‹è½½æˆ–ä½¿ç”¨ASæå–ï¼‰æˆ–.assetï¼ˆä»SVä¸Šä¸‹è½½ï¼‰æ–‡ä»¶
         bool IsSampleFile(string filePath)
         {
             string extension = Path.GetExtension(filePath).ToLower();
             return extension.Equals(".json") || extension.Equals(".asset");
+        }
+
+        bool IsLUAFile(string filePath)
+        {
+            string extension = Path.GetExtension(filePath).ToLower();
+            return extension.Equals(".lua") || extension.Equals(".asset");
         }
 
         public string[] GetUnitStoryFiles_Server(string folder_Sample)
@@ -97,6 +104,12 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
             return files.ToArray();
         }
 
+        public string[] GetMySekaiTalk_Server(string folder_Sample)
+        {
+            string folder = $"{folder_Sample}/mysekai/talk/scenario/talk";
+            string[] files = Directory.GetFiles(folder).Where(IsLUAFile).ToArray();
+            return files;
+        }
         #endregion
 
         public List<Chapter> LoadChapter_Scenario(string[] files, string type)
@@ -127,15 +140,29 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
             return chapters;
         }
 
+        public List<Chapter> LoadChapter_MySekaiTalk(string[] files, string type)
+        {
+            List<Chapter> chapters = new List<Chapter>();
+            foreach (string file in files)
+            {
+                Chapter chapter = Chapter_ProjectSekai_MySekaiTalk.LoadText(file);
+                chapter.ChapterID = Path.GetFileNameWithoutExtension(file);
+                chapter.ChapterType = type;
+                chapters.Add(chapter);
+            }
+            return chapters;
+        }
+
         public override Chapter[] InitializeChapters()
         {
             List<Chapter> chapters = new List<Chapter>();
-            if (loadUnitStory) chapters.AddRange(LoadChapter_Scenario(GetUnitStoryFiles_Server(assetBundleFolder), "ÀÖ¶Ó¾çÇé"));
-            if (loadEventStory) chapters.AddRange(LoadChapter_Scenario(GetEventStoryFiles_Server(assetBundleFolder), "»î¶¯¾çÇé"));
-            if (loadCardStory) chapters.AddRange(LoadChapter_Scenario(GetCardStoryFiles_Server(assetBundleFolder), "¿¨Æ¬¾çÇé"));
-            if (loadMapTalk) chapters.AddRange(LoadChapter_Scenario(GetMapTalkFiles_Server(assetBundleFolder), "µØÍ¼¶Ô»°"));
-            if (loadLiveTalk) chapters.AddRange(LoadChapter_Ceremony(GetLiveTalkFiles_Server(assetBundleFolder), "LIVE¶Ô»°"));
-            if (loadOtherStory) chapters.AddRange(LoadChapter_Scenario(GetOtherStoryFiles_Server(assetBundleFolder), "ÆäËû¾çÇé"));
+            if (loadUnitStory) chapters.AddRange(LoadChapter_Scenario(GetUnitStoryFiles_Server(assetBundleFolder), "ä¹é˜Ÿå‰§æƒ…"));
+            if (loadEventStory) chapters.AddRange(LoadChapter_Scenario(GetEventStoryFiles_Server(assetBundleFolder), "æ´»åŠ¨å‰§æƒ…"));
+            if (loadCardStory) chapters.AddRange(LoadChapter_Scenario(GetCardStoryFiles_Server(assetBundleFolder), "å¡ç‰‡å‰§æƒ…"));
+            if (loadMapTalk) chapters.AddRange(LoadChapter_Scenario(GetMapTalkFiles_Server(assetBundleFolder), "åœ°å›¾å¯¹è¯"));
+            if (loadLiveTalk) chapters.AddRange(LoadChapter_Ceremony(GetLiveTalkFiles_Server(assetBundleFolder), "LIVEå¯¹è¯"));
+            if (loadOtherStory) chapters.AddRange(LoadChapter_Scenario(GetOtherStoryFiles_Server(assetBundleFolder), "å…¶ä»–å‰§æƒ…"));
+            if (loadMySekaiTalk) chapters.AddRange(LoadChapter_MySekaiTalk(GetMySekaiTalk_Server(assetBundleFolder), "MySekaiå¯¹è¯"));
             return chapters.ToArray();
         }
 
@@ -145,7 +172,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
 
             switch (chapterType)
             {
-                case "»î¶¯¾çÇé":
+                case "æ´»åŠ¨å‰§æƒ…":
                     {
                         EventStoryEpisode episode = FindEventStoryEpisode(chapterID);
                         if (episode != null)
@@ -157,14 +184,14 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
                                 return $"Event {eventStory.eventId} Episode {episode.episodeNo}";
                         }
 
-                        // Êı¾İ±íÀïÕÒ²»µ½Ê±£¬´Ó event_219_01 ÕâÖÖÃüÃûÀïÓ²²ğ
+                        // æ•°æ®è¡¨é‡Œæ‰¾ä¸åˆ°æ—¶ï¼Œä» event_219_01 è¿™ç§å‘½åé‡Œç¡¬æ‹†
                         Match match = Regex.Match(chapterID, @"^event_(\d+)_(\d+)$");
                         if (match.Success)
                             return $"Event {int.Parse(match.Groups[1].Value)} Episode {int.Parse(match.Groups[2].Value)}";
 
                         return chapterID;
                     }
-                case "ÀÖ¶Ó¾çÇé":
+                case "ä¹é˜Ÿå‰§æƒ…":
                     {
                         foreach (MasterUnitStory unitStory in masterLoader.UnitStories)
                         {
@@ -180,10 +207,10 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
 
                         return chapterID;
                     }
-                case "¿¨Æ¬¾çÇé":
+                case "å¡ç‰‡å‰§æƒ…":
                     return TryGetCardStoryName(chapterID) ?? chapterID;
                 default:
-                    // µØÍ¼¶Ô»° / ÆäËû¾çÇé / LIVE¶Ô»° ²»´¦Àí£¬±£³ÖÔ­Ñù
+                    // åœ°å›¾å¯¹è¯ / å…¶ä»–å‰§æƒ… / LIVEå¯¹è¯ ä¸å¤„ç†ï¼Œä¿æŒåŸæ ·
                     return chapterID;
             }
         }
@@ -194,7 +221,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
 
             switch (chapterType)
             {
-                case "»î¶¯¾çÇé":
+                case "æ´»åŠ¨å‰§æƒ…":
                     {
                         EventStoryEpisode episode = FindEventStoryEpisode(chapterID);
                         if (episode == null) return 0;
@@ -207,13 +234,13 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
                             .FirstOrDefault(candidate => candidate.id == eventStory.eventId);
                         return masterEvent == null ? 0 : masterEvent.startAt;
                     }
-                case "¿¨Æ¬¾çÇé":
+                case "å¡ç‰‡å‰§æƒ…":
                     {
                         MasterCard card = FindCardByScenarioId(chapterID);
                         return card == null ? 0 : card.releaseAt;
                     }
                 default:
-                    // ÀÖ¶Ó¾çÇéÃ»ÓĞ·¢²¼Ê±¼ä£¬ÆäËûÀàĞÍÒ²²»²ÎÓëÅÅĞò£¬Í³Ò»µ±×÷×îÔç
+                    // ä¹é˜Ÿå‰§æƒ…æ²¡æœ‰å‘å¸ƒæ—¶é—´ï¼Œå…¶ä»–ç±»å‹ä¹Ÿä¸å‚ä¸æ’åºï¼Œç»Ÿä¸€å½“ä½œæœ€æ—©
                     return 0;
             }
         }

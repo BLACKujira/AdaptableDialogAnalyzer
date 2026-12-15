@@ -1,4 +1,4 @@
-﻿using AdaptableDialogAnalyzerzer.Games.ReStage;
+using AdaptableDialogAnalyzerzer.Games.ReStage;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
