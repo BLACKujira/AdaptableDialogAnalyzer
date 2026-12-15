@@ -42,15 +42,18 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
         MasterBondsHonorWord[] bondsHonorWords;
         public MasterBondsHonorWord[] BondsHonorWords => bondsHonorWords ??= LoadMaster<MasterBondsHonorWord>("bondsHonorWords");
 
+        MasterSystemLive2D[] masterSystemLive2Ds;
+        public MasterSystemLive2D[] MasterSystemLive2Ds => masterSystemLive2Ds ??= LoadMaster<MasterSystemLive2D>("systemLive2Ds");
+
         /// <summary>
-        /// 读取指定名称的数据表
+        /// 璇诲彇鎸囧畾鍚嶇О鐨勬暟鎹〃
         /// </summary>
         T[] LoadMaster<T>(string masterName)
         {
             string file = Path.Combine(masterFolder, $"{masterName}.json");
             if(!File.Exists(file))
             {
-                Debug.LogError($"未找到数据表文件{file}");
+                Debug.LogError($"鏈壘鍒版暟鎹〃鏂囦欢{file}");
             }
 
             string json = File.ReadAllText(file);

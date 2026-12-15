@@ -20,6 +20,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
         public bool loadLiveTalk = true;
         public bool loadOtherStory = true;
         public bool loadMySekaiTalk = true;
+        public bool loadSystemLive2D = true;
 
         #region 获取剧情文件
         // 是否是.json（从SV上下载或使用AS提取）或.asset（从SV上下载）文件
@@ -153,6 +154,16 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
             return chapters;
         }
 
+        public List<Chapter> LoadChapter_SystemLive2D(string type)
+        {
+            List<Chapter> chapters = new List<Chapter>();
+            Chapter chapter = Chapter_ProjectSekai_SystemLive2D.Load(masterLoader);
+            chapter.ChapterID = "SystemLive2D";
+            chapter.ChapterType = type;
+            chapters.Add(chapter);
+            return chapters;
+        }
+
         public override Chapter[] InitializeChapters()
         {
             List<Chapter> chapters = new List<Chapter>();
@@ -163,6 +174,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
             if (loadLiveTalk) chapters.AddRange(LoadChapter_Ceremony(GetLiveTalkFiles_Server(assetBundleFolder), "LIVE对话"));
             if (loadOtherStory) chapters.AddRange(LoadChapter_Scenario(GetOtherStoryFiles_Server(assetBundleFolder), "其他剧情"));
             if (loadMySekaiTalk) chapters.AddRange(LoadChapter_MySekaiTalk(GetMySekaiTalk_Server(assetBundleFolder), "MySekai对话"));
+            if (loadSystemLive2D) chapters.AddRange(LoadChapter_SystemLive2D("系统L2D"));
             return chapters.ToArray();
         }
 
