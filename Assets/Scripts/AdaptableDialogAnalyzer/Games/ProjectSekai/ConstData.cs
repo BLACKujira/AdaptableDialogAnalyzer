@@ -1,4 +1,4 @@
-﻿using AdaptableDialogAnalyzer.Games.BanGDream;
+using AdaptableDialogAnalyzer.Games.BanGDream;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -490,6 +490,6 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
     }
 
     public enum StoryType
-    { UnitStory, EventStory, CardStory, MapTalk, LiveTalk, OtherStory }
+    { UnitStory, EventStory, CardStory, MapTalk, LiveTalk, OtherStory, SystemVoice, MySekaiTalk }
 
 }

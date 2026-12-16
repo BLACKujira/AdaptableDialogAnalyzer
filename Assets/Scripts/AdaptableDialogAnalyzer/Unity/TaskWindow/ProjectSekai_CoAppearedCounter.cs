@@ -34,7 +34,7 @@ namespace AdaptableDialogAnalyzer.Unity
             Save();
 
             Priority = 1;
-            Progress = "Íê³É";
+            Progress = "å®Œæˆ";
         }
 
         private void Save()

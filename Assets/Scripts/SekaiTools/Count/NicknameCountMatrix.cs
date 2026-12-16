@@ -1,10 +1,7 @@
 using AdaptableDialogAnalyzer.DataStructures;
-using live2d;
+using AdaptableDialogAnalyzer.Games.ProjectSekai;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using UnityEngine;
 
 namespace SekaiTools.Count
 {
@@ -29,7 +26,7 @@ namespace SekaiTools.Count
 
         public NicknameCountGrid this[int talkerId, int nameId] => nicknameCountRows[talkerId].nicknameCountGrids[nameId];
         public NicknameCountRow this[int talkerId] => nicknameCountRows[talkerId];
-    
+
         public void LoadDataFrom(MentionedCountMatrix source)
         {
             for (int speakerId = 1; speakerId < 27; speakerId++)
@@ -37,7 +34,7 @@ namespace SekaiTools.Count
                 for (int mentionedPersonId = 1; mentionedPersonId < 27; mentionedPersonId++)
                 {
                     MentionedCountGrid sourceGrid = source[speakerId, mentionedPersonId];
-                    if(sourceGrid != null)
+                    if (sourceGrid != null)
                     {
                         this[speakerId, mentionedPersonId].matchedIndexes.AddRange(sourceGrid.matchedIndexes);
                     }
