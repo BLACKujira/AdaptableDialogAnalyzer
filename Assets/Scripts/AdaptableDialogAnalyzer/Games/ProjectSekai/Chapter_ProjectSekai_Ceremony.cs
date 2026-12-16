@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace AdaptableDialogAnalyzer.Games.ProjectSekai
@@ -24,9 +24,8 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
                 CharacterTalkEvent characterTalkEvent = masterOfCeremonyData.characterTalkEvents[i];
                 int refIdx = i;
                 int talkerId = characterIdInTalkEvents[i];
-                string name = ConstData.characters[talkerId].namae;
                 string content = characterTalkEvent.Serif;
-                BasicTalkSnippet basicTalkSnippet = new BasicTalkSnippet(refIdx, talkerId, content, name);
+                BasicTalkSnippet basicTalkSnippet = new(refIdx, talkerId, content);
                 baseTalkDatas.Add(basicTalkSnippet);
             }
             return baseTalkDatas.ToArray();
