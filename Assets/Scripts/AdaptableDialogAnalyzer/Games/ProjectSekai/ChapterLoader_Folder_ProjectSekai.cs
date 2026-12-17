@@ -160,12 +160,17 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
 
         public List<Chapter> LoadChapter_SystemLive2D(string type)
         {
-            List<Chapter> chapters = new List<Chapter>();
-            Chapter chapter = Chapter_ProjectSekai_SystemLive2D.Load(masterLoader);
-            chapter.ChapterID = "SystemLive2D";
-            chapter.ChapterType = type;
-            chapter.ChapterTime = storyPublishTimeGetter.GetStoryPublishTime(chapter.ChapterID, chapter.ChapterType);
-            chapters.Add(chapter);
+            List<Chapter> chapters = Chapter_ProjectSekai_SystemLive2D.Load(masterLoader);
+            foreach (var chapter in chapters)
+            {
+                if (chapter is Chapter_ProjectSekai_SystemLive2D chapterL2D)
+                {
+                    chapter.ChapterID = "SystemLive2D_" + chapterL2D.PublishedAt;
+                    chapter.ChapterType = type;
+                    chapter.ChapterTitle = "SysL2D " + TimeHelper.UnixTimeMSToDateTimeTST(chapterL2D.PublishedAt).ToString("yyyy-MM-dd");
+                    chapter.ChapterTime = storyPublishTimeGetter.GetSystemLive2DTime(chapterL2D.PublishedAt);
+                }
+            }
             return chapters;
         }
 

@@ -44,8 +44,6 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
         private List<(int talkId, long time)> mySekaiAnchors;
         private long mySekaiDefaultTime;
 
-        private long? systemLive2DTime;
-
         public void Init(ProjectSekai_MasterLoader masterLoader)
         {
             this.masterLoader = masterLoader;
@@ -71,8 +69,6 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
             mySekaiTermStartById = null;
             mySekaiAnchors = null;
             mySekaiDefaultTime = 0;
-
-            systemLive2DTime = null;
         }
 
         public long GetStoryPublishTime(string chapterID, string chapterType)
@@ -96,8 +92,6 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
                     return GetOtherStoryTime(chapterID);
                 case "MySekai对话":
                     return GetMySekaiTalkTime(chapterID);
-                case "系统L2D":
-                    return GetSystemLive2DTime();
                 default:
                     return GamePublishedAt;
             }
@@ -523,30 +517,13 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
 
         #endregion
 
-        private long GetSystemLive2DTime()
+        /// <summary>
+        /// 系统 L2D 已按 publishedAt 拆分成多个章节，时间直接取该分组的发布时间。
+        /// 数据中可能存在早于游戏上线的预发布分组，这里仍以游戏上线时间作为下限。
+        /// </summary>
+        public long GetSystemLive2DTime(long publishedAt)
         {
-            if (systemLive2DTime.HasValue) return systemLive2DTime.Value;
-
-            long time = GamePublishedAt;
-            bool found = false;
-            MasterSystemLive2D[] systemLive2Ds = masterLoader.MasterSystemLive2Ds;
-
-            if (systemLive2Ds != null)
-            {
-                foreach (MasterSystemLive2D systemLive2D in systemLive2Ds)
-                {
-                    if (systemLive2D == null || systemLive2D.publishedAt <= 0) continue;
-
-                    if (!found || systemLive2D.publishedAt < time)
-                    {
-                        time = systemLive2D.publishedAt;
-                        found = true;
-                    }
-                }
-            }
-
-            systemLive2DTime = Math.Max(time, GamePublishedAt);
-            return systemLive2DTime.Value;
+            return Math.Max(publishedAt, GamePublishedAt);
         }
     }
 
