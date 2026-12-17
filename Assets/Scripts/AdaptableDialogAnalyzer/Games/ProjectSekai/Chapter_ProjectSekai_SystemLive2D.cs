@@ -25,8 +25,20 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
 
         public static List<Chapter> Load(ProjectSekai_MasterLoader masterLoader)
         {
+            // 同一角色、同一句台词会在不同季度或年度重复投放。
+            // 先全局去重，并保留最早发布的一条。
+            var distinctSystemLive2Ds = masterLoader.MasterSystemLive2Ds
+                .GroupBy(x => new { x.characterId, x.serif })
+                .Select(group => group
+                    .OrderBy(x => x.publishedAt)
+                    .ThenBy(x => x.id)
+                    .First());
+
             List<Chapter> results = new();
-            var groups = masterLoader.MasterSystemLive2Ds.GroupBy(x => x.publishedAt);
+            var groups = distinctSystemLive2Ds
+                .GroupBy(x => x.publishedAt)
+                .OrderBy(group => group.Key);
+
             foreach (var group in groups)
             {
                 Chapter_ProjectSekai_SystemLive2D chapter = new();
@@ -34,6 +46,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
                 chapter.includingSystemLive2Ds = group.ToList();
                 results.Add(chapter);
             }
+
             return results;
         }
     }
