@@ -41,6 +41,14 @@ namespace SekaiTools.Count
                 }
             }
 
+            foreach (var talkSnippet in source.Chapter.GetTalkSnippets())
+            {
+                if (talkSnippet.speakerId > 0 & talkSnippet.speakerId < 27)
+                {
+                    this[talkSnippet.speakerId].serifCount.Add(talkSnippet.refIdx);
+                }
+            }
+
             foreach (var unidentifiedMentions in source.unidentifiedMentionsList)
             {
                 ambiguitySerifSets.Add(AmbiguitySerifSet.ConvertFrom(unidentifiedMentions));

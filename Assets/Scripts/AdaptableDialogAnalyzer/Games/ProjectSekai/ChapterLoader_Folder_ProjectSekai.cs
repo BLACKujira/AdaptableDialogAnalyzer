@@ -22,6 +22,8 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
         public bool loadMySekaiTalk = true;
         public bool loadSystemLive2D = true;
 
+        private StoryPublishTimeGetter storyPublishTimeGetter = new();
+
         #region 获取剧情文件
         // 是否是.json（从SV上下载或使用AS提取）或.asset（从SV上下载）文件
         bool IsSampleFile(string filePath)
@@ -166,6 +168,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
 
         public override Chapter[] InitializeChapters()
         {
+            storyPublishTimeGetter.Init(masterLoader);
             List<Chapter> chapters = new List<Chapter>();
             if (loadUnitStory) chapters.AddRange(LoadChapter_Scenario(GetUnitStoryFiles_Server(assetBundleFolder), "乐队剧情"));
             if (loadEventStory) chapters.AddRange(LoadChapter_Scenario(GetEventStoryFiles_Server(assetBundleFolder), "活动剧情"));

@@ -44,6 +44,7 @@ namespace AdaptableDialogAnalyzer.Unity
             NicknameCountMatrix_Ceremony ncm = new(storyType, source.Chapter.ChapterTime);
             ncm.LoadDataFrom(source);
             ncm.masterOfCeremonyData = chapter.MasterOfCeremonyData;
+            ncm.characterIdInTalkEvents  = chapter.characterIdInTalkEvents;
             return ncm;
         }
 
