@@ -45,6 +45,33 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
         MasterSystemLive2D[] masterSystemLive2Ds;
         public MasterSystemLive2D[] MasterSystemLive2Ds => masterSystemLive2Ds ??= LoadMaster<MasterSystemLive2D>("systemLive2Ds");
 
+        MasterActionSet[] actionSets;
+        public MasterActionSet[] ActionSets => actionSets ??= LoadMaster<MasterActionSet>("actionSets");
+
+        MasterReleaseCondition[] releaseConditions;
+        public MasterReleaseCondition[] ReleaseConditions => releaseConditions ??= LoadMaster<MasterReleaseCondition>("releaseConditions");
+
+        MasterSpecialSeason[] specialSeasons;
+        public MasterSpecialSeason[] SpecialSeasons => specialSeasons ??= LoadMaster<MasterSpecialSeason>("specialSeasons");
+
+        MasterVirtualLive[] virtualLives;
+        public MasterVirtualLive[] VirtualLives => virtualLives ??= LoadMaster<MasterVirtualLive>("virtualLives");
+
+        MasterSpecialStory[] specialStories;
+        public MasterSpecialStory[] SpecialStories => specialStories ??= LoadMaster<MasterSpecialStory>("specialStories");
+
+        MasterMySekaiCharacterTalk[] mySekaiCharacterTalks;
+        public MasterMySekaiCharacterTalk[] MySekaiCharacterTalks => mySekaiCharacterTalks ??= LoadMaster<MasterMySekaiCharacterTalk>("mysekaiCharacterTalks");
+
+        MasterMySekaiCharacterTalkTerm[] mySekaiCharacterTalkTerms;
+        public MasterMySekaiCharacterTalkTerm[] MySekaiCharacterTalkTerms => mySekaiCharacterTalkTerms ??= LoadMaster<MasterMySekaiCharacterTalkTerm>("mysekaiCharacterTalkTerms");
+
+        MasterMySekaiCharacterTalkConditionGroup[] mySekaiCharacterTalkConditionGroups;
+        public MasterMySekaiCharacterTalkConditionGroup[] MySekaiCharacterTalkConditionGroups => mySekaiCharacterTalkConditionGroups ??= LoadMaster<MasterMySekaiCharacterTalkConditionGroup>("mysekaiCharacterTalkConditionGroups");
+
+        MasterMySekaiCharacterTalkCondition[] mySekaiCharacterTalkConditions;
+        public MasterMySekaiCharacterTalkCondition[] MySekaiCharacterTalkConditions => mySekaiCharacterTalkConditions ??= LoadMaster<MasterMySekaiCharacterTalkCondition>("mysekaiCharacterTalkConditions");
+
         /// <summary>
         /// 读取指定名称的数据表
         /// </summary>

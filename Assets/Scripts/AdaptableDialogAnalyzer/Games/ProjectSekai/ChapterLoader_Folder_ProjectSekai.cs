@@ -124,7 +124,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
                 chapter.ChapterID = Path.GetFileNameWithoutExtension(file);
                 chapter.ChapterType = type;
                 chapter.ChapterTitle = TryGetChapterName(chapter.ChapterID, chapter.ChapterType);
-                chapter.ChapterTime = TryGetChapterTime(chapter.ChapterID, chapter.ChapterType);
+                chapter.ChapterTime = storyPublishTimeGetter.GetStoryPublishTime(chapter.ChapterID, chapter.ChapterType);
                 chapters.Add(chapter);
             }
             return chapters;
@@ -138,6 +138,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
                 Chapter chapter = Chapter_ProjectSekai_Ceremony.LoadText(File.ReadAllText(file), masterLoader.Character3Ds);
                 chapter.ChapterID = Path.GetFileNameWithoutExtension(file);
                 chapter.ChapterType = type;
+                chapter.ChapterTime = storyPublishTimeGetter.GetStoryPublishTime(chapter.ChapterID, chapter.ChapterType);
                 chapters.Add(chapter);
             }
             return chapters;
@@ -151,6 +152,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
                 Chapter chapter = Chapter_ProjectSekai_MySekaiTalk.LoadText(file);
                 chapter.ChapterID = Path.GetFileNameWithoutExtension(file);
                 chapter.ChapterType = type;
+                chapter.ChapterTime = storyPublishTimeGetter.GetStoryPublishTime(chapter.ChapterID, chapter.ChapterType);
                 chapters.Add(chapter);
             }
             return chapters;
@@ -162,6 +164,7 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
             Chapter chapter = Chapter_ProjectSekai_SystemLive2D.Load(masterLoader);
             chapter.ChapterID = "SystemLive2D";
             chapter.ChapterType = type;
+            chapter.ChapterTime = storyPublishTimeGetter.GetStoryPublishTime(chapter.ChapterID, chapter.ChapterType);
             chapters.Add(chapter);
             return chapters;
         }
@@ -227,36 +230,6 @@ namespace AdaptableDialogAnalyzer.Games.ProjectSekai
                 default:
                     // 地图对话 / 其他剧情 / LIVE对话 不处理，保持原样
                     return chapterID;
-            }
-        }
-
-        public long TryGetChapterTime(string chapterID, string chapterType)
-        {
-            if (masterLoader == null) return 0;
-
-            switch (chapterType)
-            {
-                case "活动剧情":
-                    {
-                        EventStoryEpisode episode = FindEventStoryEpisode(chapterID);
-                        if (episode == null) return 0;
-
-                        MasterEventStory eventStory = masterLoader.EventStories
-                            .FirstOrDefault(story => story.id == episode.eventStoryId);
-                        if (eventStory == null) return 0;
-
-                        MasterEvent masterEvent = masterLoader.Events
-                            .FirstOrDefault(candidate => candidate.id == eventStory.eventId);
-                        return masterEvent == null ? 0 : masterEvent.startAt;
-                    }
-                case "卡片剧情":
-                    {
-                        MasterCard card = FindCardByScenarioId(chapterID);
-                        return card == null ? 0 : card.releaseAt;
-                    }
-                default:
-                    // 乐队剧情没有发布时间，其他类型也不参与排序，统一当作最早
-                    return 0;
             }
         }
 
