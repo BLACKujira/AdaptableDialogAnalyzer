@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace AdaptableDialogAnalyzer.DataStructures
 {
@@ -38,6 +38,18 @@ namespace AdaptableDialogAnalyzer.DataStructures
         {
             this.chapter = chapter;
             if (chapter != null) chapterInfo = new ChapterInfo(chapter);
+        }
+
+        public bool UpdateChapterInfo()
+        {
+            if (Chapter != null)
+            {
+                chapterInfo = new ChapterInfo(Chapter);
+                hasChanged = true;
+                return true;
+            }
+
+            return false;
         }
     }
 }
