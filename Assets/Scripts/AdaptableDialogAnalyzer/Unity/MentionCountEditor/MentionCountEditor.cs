@@ -92,8 +92,17 @@ namespace AdaptableDialogAnalyzer.Unity
                 });
             });
 
-            txtCountTotal.text = $"¹² {countTotal} ´Î£¬ÔÚ {mentionedCountManager.CountSerif(selectedCharacterId)} ¾äÌ¨´ÊÖĞ";
-            txtChanged.text = $"{mentionedCountManagerLoader.ChangedMatricesCount} ¸öÎÄ¼şÒÑ¸ü¸Ä";
+            string countTotalText = $"å…± {countTotal} æ¬¡ï¼Œåœ¨ {mentionedCountManager.CountSerif(selectedCharacterId)} å¥å°è¯ä¸­";
+            string changedText = $"{mentionedCountManagerLoader.ChangedMatricesCount} ä¸ªæ–‡ä»¶å·²æ›´æ”¹";
+
+            if(GlobalConfig.Language == Language.en)
+            {
+                countTotalText = $"Total {countTotal} times, in {mentionedCountManager.CountSerif(selectedCharacterId)} lines";
+                changedText = $"{mentionedCountManagerLoader.ChangedMatricesCount} Changed";
+            }
+
+            txtCountTotal.text = countTotalText;
+            txtChanged.text = changedText;
         }
 
         public void SaveChangedMatrices()

@@ -139,7 +139,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &241494005
 Transform:
   m_ObjectHideFlags: 0
@@ -538,13 +538,18 @@ PrefabInstance:
     - target: {fileID: 1303975082443201344, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: saveFolder
-      value: D:\Extract\146\Mentioned_Cache
+      value: D:\Extract\146\Mentioned
       objectReference: {fileID: 0}
     - target: {fileID: 1303975082443201344, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: chapterLoader
       value: 
       objectReference: {fileID: 1303975083141199271}
+    - target: {fileID: 1303975082443201344, guid: 76ffd3ce28049b443b69373a39a6ef15,
+        type: 3}
+      propertyPath: onlyLoadExistChapter
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2608313927285478585, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: m_AnchorMax.x
@@ -733,6 +738,7 @@ GameObject:
   - component: {fileID: 1382551568}
   - component: {fileID: 1382551567}
   - component: {fileID: 1382551569}
+  - component: {fileID: 1382551570}
   m_Layer: 0
   m_Name: SceneBase
   m_TagString: Untagged
@@ -802,6 +808,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   saveFolder: C:\Users\KUROKAWA_KUJIRA\Desktop
+--- !u!114 &1382551570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1382551565}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16e799557799e784d829903b9c2dc0dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  port: 18080
 --- !u!1001 &1389308025
 PrefabInstance:
   m_ObjectHideFlags: 0

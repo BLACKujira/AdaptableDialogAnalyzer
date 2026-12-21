@@ -29,10 +29,10 @@ namespace AdaptableDialogAnalyzer.View.ProjectSekai
             switch (GlobalConfig.Language)
             {
                 case Language.zhs:
-                    countText = $"∫œº∆\n{(countCToU + countUToC)}¥Œ";
+                    countText = $"ÂêàËÆ°\n{(countCToU + countUToC)}Ê¨°";
                     break;
                 case Language.jp:
-                    countText = $"∫œ”ã\n{(countCToU + countUToC)}ªÿ";
+                    countText = $"ÂêàË®à\n{(countCToU + countUToC)}Âõû";
                     break;
                 case Language.en:
                     countText = $"Total\n{(countCToU + countUToC)}";
