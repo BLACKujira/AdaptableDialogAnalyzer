@@ -428,7 +428,7 @@ PrefabInstance:
     - target: {fileID: 1303975082443201339, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1303975082443201343, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
@@ -553,32 +553,32 @@ PrefabInstance:
     - target: {fileID: 2608313927285478585, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2608313927285478585, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2608313927285478585, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: -20
       objectReference: {fileID: 0}
     - target: {fileID: 2608313927285843279, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2608313927285843279, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2608313927285843279, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 0.57
       objectReference: {fileID: 0}
     - target: {fileID: 2608313927569565323, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
@@ -598,32 +598,32 @@ PrefabInstance:
     - target: {fileID: 2608313928662916403, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2608313928662916403, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2608313928662916403, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 0.625
       objectReference: {fileID: 0}
     - target: {fileID: 2608313928663805125, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2608313928663805125, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2608313928663805125, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: -20
       objectReference: {fileID: 0}
     - target: {fileID: 2608313929111356065, guid: 76ffd3ce28049b443b69373a39a6ef15,
         type: 3}
@@ -1284,13 +1284,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   assetBundleFolder: E:\SekaiTools\assets
   masterLoader: {fileID: 1303975083141199270}
-  loadUnitStory: 0
-  loadEventStory: 0
-  loadCardStory: 0
-  loadMapTalk: 0
-  loadLiveTalk: 0
-  loadOtherStory: 0
-  loadMySekaiTalk: 0
+  loadUnitStory: 1
+  loadEventStory: 1
+  loadCardStory: 1
+  loadMapTalk: 1
+  loadLiveTalk: 1
+  loadOtherStory: 1
+  loadMySekaiTalk: 1
   loadSystemLive2D: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
