@@ -1,6 +1,7 @@
 using AdaptableDialogAnalyzer.DataStructures;
 using AdaptableDialogAnalyzer.UIElements;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,6 +22,8 @@ namespace AdaptableDialogAnalyzer.Unity
         public Window chapterSelectorManyToManyPrefab;
         public Window unidentifiedMatchSelectorPrefab;
         public Window discrepancyCheckerPrefab;
+        [Header("RunTime")]
+        public string outputFolder;
 
         MentionedCountManager mentionedCountManager;
 
@@ -136,6 +139,30 @@ namespace AdaptableDialogAnalyzer.Unity
         {
             MentionDiscrepancyChecker mentionDiscrepancyChecker = window.OpenWindow<MentionDiscrepancyChecker>(discrepancyCheckerPrefab);
             mentionDiscrepancyChecker.Initialize(mentionedCountManager);
+        }
+    
+        public void OutputProjectContent()
+        {
+            if(string.IsNullOrEmpty(outputFolder))
+            {
+                Debug.LogError("请填写输出文件夹");
+                return;
+            }
+
+            string matchedOutputFolder = Path.Combine(outputFolder, "Matched");
+            string nicknameOutputFolder = Path.Combine(outputFolder, "Nickname");
+
+            if(!Directory.Exists(matchedOutputFolder))
+            {
+                Directory.CreateDirectory(matchedOutputFolder);
+            }
+            if(!Directory.Exists(nicknameOutputFolder))
+            {
+                Directory.CreateDirectory(nicknameOutputFolder);
+            }
+
+            mentionedCountManagerLoader.MentionedCountManager.OutputAllMatchedSerifs(matchedOutputFolder);
+            GlobalConfig.NicknameDefinition.OutputDefinitionAsJSON(nicknameOutputFolder);
         }
     }
 }

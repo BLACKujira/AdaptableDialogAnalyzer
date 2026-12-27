@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 namespace AdaptableDialogAnalyzer.Unity
@@ -12,7 +13,7 @@ namespace AdaptableDialogAnalyzer.Unity
         /// <summary>
         /// 每一个角色对其他角色的昵称列表
         /// </summary>
-        [Header("每一个角色对其他角色的昵称")] [SerializeField] List<NicknameMapping> specificNicknameMappings;
+        [Header("每一个角色对其他角色的昵称")][SerializeField] List<NicknameMapping> specificNicknameMappings;
         /// <summary>
         /// 对某一个角色的通用昵称列表
         /// </summary>
@@ -36,6 +37,21 @@ namespace AdaptableDialogAnalyzer.Unity
                 if (nicknameMapping.speakerId == speakerId) return nicknameMapping;
             }
             return null;
+        }
+
+        public void OutputDefinitionAsJSON(string outputFolder)
+        {
+            foreach (var specificNicknameMapping in specificNicknameMappings)
+            {
+                string fileNameSpecific = $"Specific_{specificNicknameMapping.speakerId:00}.json";
+                File.WriteAllText(Path.Combine(outputFolder, fileNameSpecific), JsonUtility.ToJson(specificNicknameMapping, true));
+            }
+
+            string fileNameCommon = $"Common.json";
+            File.WriteAllText(Path.Combine(outputFolder, fileNameCommon), JsonUtility.ToJson(commonNicknameMapping, true));
+
+            string fileNameUnidentified = $"Unidentified.json";
+            File.WriteAllText(Path.Combine(outputFolder, fileNameUnidentified), JsonUtility.ToJson(unidentifiedNicknameList, true));
         }
     }
 }

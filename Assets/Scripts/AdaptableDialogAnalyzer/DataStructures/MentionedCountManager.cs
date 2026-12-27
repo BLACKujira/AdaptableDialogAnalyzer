@@ -1,6 +1,7 @@
-﻿using AdaptableDialogAnalyzer.Unity;
+using AdaptableDialogAnalyzer.Unity;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using UnityEngine;
 
@@ -187,6 +188,40 @@ namespace AdaptableDialogAnalyzer.DataStructures
         public MentionedCountMatrix GetCountMatrix(string chapterId)
         {
             return mentionedCountMatrices.FirstOrDefault(matrix => matrix.Chapter.ChapterID.Equals(chapterId));
+        }
+
+        public void OutputMatchedSerifs(int speakerId, int mentionedPersonId, string outputFolder)
+        {
+            Func<MentionedCountMatrix, BasicTalkSnippet[]> getTalkSnippets = m => m[speakerId, mentionedPersonId].matchedIndexes
+                .Select(i => m.Chapter.TalkSnippets.Where(s => s.RefIdx == i).FirstOrDefault())
+                .Where(s => s != null)
+                .ToArray();
+
+            List<string> serifList = CountMatrices
+                .Select(cm => (MentionedCountMatrix)cm)
+                .OrderBy(m => m.chapterInfo.chapterID)
+                .Where(m => m[speakerId, mentionedPersonId] != null)
+                .Select(m => (m, getTalkSnippets(m)))
+                .SelectMany(t => t.Item2.Select(s => (t.m, s)))
+                .Select(t => $"[{t.m.chapterInfo.chapterID}:{t.s.RefIdx}] {t.s.Content.Replace("\n", "")}")
+                .ToList();
+
+            string fileName = $"{speakerId:D2}_{mentionedPersonId:D2}.txt";
+            string content = string.Join(Environment.NewLine, serifList);
+
+            File.WriteAllText(Path.Combine(outputFolder, fileName), content);
+        }
+
+        public void OutputAllMatchedSerifs(string outputFolder)
+        {
+            CharacterDefinition characterDefinition = GlobalConfig.CharacterDefinition;
+            foreach (Character speaker in characterDefinition.Characters)
+            {
+                foreach (Character mentionedPerson in characterDefinition.Characters)
+                {
+                    OutputMatchedSerifs(speaker.id, mentionedPerson.id, outputFolder);
+                }
+            }
         }
     }
 }
