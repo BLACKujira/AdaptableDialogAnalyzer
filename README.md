@@ -1,3 +1,5 @@
+[English](Readme/README.en.md) | [日本語](Readme/README.ja.md)
+
 # Adaptable Dialog Analyzer 可适配型对话分析器
 
 这个程序抽离并通用化了 [SekaiTools](https://github.com/BLACKujira/SekaiTools) 的对话统计逻辑。需要在Unity编辑器使用，所需的Unity版本为 `2022.3.62f3c1`。
@@ -5,16 +7,14 @@
 ## 使用方法
 
 1. 打开 `Assets/Scenes/CharacterEditor.unity` 场景
-
 2. 将所需的角色定义和昵称定义放入场景中 `SceneBase` 的 `Global Config` 组件中
-
 3. 从 `Assets/Windows` 选择需要的功能拖到场景中
+4. 添加窗口所需的适配组件，并设置窗口中组件的引用
+5. 点击 `Play` 按钮运行程序
 
-4. 添加窗口所需的适配组件，并将设置窗口中组件的引用
+基本流程：先统计对话并生成提及矩阵，再在剧情选择器和对话标记窗口中人工校正，最后通过编辑器或批处理窗口保存、检查、导出结果，或流程化生成展示视频。
 
-工具的基本流程是：先统计对话并生成提及矩阵，再在剧情选择器和对话标记窗口中人工校正，最后通过编辑器或批处理窗口保存、检查、导出结果，或流程化生成展示视频
-
-抱歉由于此程序的功能过于零碎，我无法详细的说明这些窗口的用法，建议安装 [Unity MCP](https://github.com/CoplayDev/unity-mcp) 配合智能体使用此程序
+抱歉由于此程序的功能过于零碎，我无法详细的说明这些窗口的用法，建议安装 [Unity MCP](https://github.com/CoplayDev/unity-mcp) 配合智能体使用此程序。
 
 ## 功能列表
 
@@ -40,6 +40,7 @@
 - `PasteMarkedUnidentifiedMentions` — 把一份数据中已消除歧义的标记复制到另一份同章节数据，并保存目标数据。
 - `ProjectSekai_CoAppearedCounter` — 针对 Project Sekai 剧情，统计同一场景中同场出现的角色两两组合，按章节输出 JSON。
 - `ProjectSekai_MeetCounter` — 针对 Project Sekai 剧情，统计相邻连续对话的角色组合，遇到转场重置，按章节输出 JSON。
+- `ConventToSekaiToolsNCM` — 将 `.mcm` 矩阵转换成 [SekaiTools](https://github.com/BLACKujira/SekaiTools) 可以读取的 `.ncm` 矩阵
 - `UpdateMCMChapterInfo` — 用当前章节数据刷新角色提及矩阵中的章节信息，并保存有变化的文件。
 - `MentionedCountMatrixMerger` — 把所有章节的角色提及矩阵合并成一张全局总表（以各组合总数覆盖），保存为 JSON。
 - `SpineAtlasPreviewCapturer` — 对共用同一骨骼、使用不同图集资源的 Spine 模型切换图集、播放指定动画，并把预览逐张截图到文件夹。
