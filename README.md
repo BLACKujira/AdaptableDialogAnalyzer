@@ -4,6 +4,8 @@
 
 这个程序抽离并通用化了 [SekaiTools](https://github.com/BLACKujira/SekaiTools) 的对话统计逻辑。需要在Unity编辑器使用，所需的Unity版本为 `2022.3.62f3c1`。
 
+![MentionCountEditor](Readme/Image/MentionCountEditor.png)
+
 ## 使用方法
 
 1. 打开 `Assets/Scenes/CharacterEditor.unity` 场景

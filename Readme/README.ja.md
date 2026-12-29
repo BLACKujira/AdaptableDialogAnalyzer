@@ -2,6 +2,8 @@
 
 このプログラムは、[SekaiTools](https://github.com/BLACKujira/SekaiTools) の会話統計ロジックを切り出して汎用化したものです。Unity エディター上で使用する必要があり、必要な Unity バージョンは `2022.3.62f3c1` です。
 
+![MentionCountEditor](Image/MentionCountEditor.png)
+
 **本プログラムはローカライズに対応していません。**
 
 ## 使用方法

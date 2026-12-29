@@ -2,6 +2,8 @@
 
 This project extracts and generalizes the dialogue statistics logic from [SekaiTools](https://github.com/BLACKujira/SekaiTools). It must be used in the Unity Editor and requires Unity version `2022.3.62f3c1`.
 
+![MentionCountEditor](Image/MentionCountEditor.png)
+
 **This program lacks localization support.**
 
 ## Usage
